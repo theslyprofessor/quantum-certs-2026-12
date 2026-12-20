@@ -6,16 +6,17 @@ AI Disclosure: Prepared with AI assistance under Nakul Tiruviluamala's direction
 
 ## Contents
 
-### 1. Six New Qubit Stabilizer Code Records (`qec_codetables/`)
-Six strictly new `[[n, k, d]]_2` quantum stabilizer codes beating Markus Grassl's live `codetables.de` lower bounds (checked 20 Dec 2026):
-- `[[33, 11, 7]]_2` (pure, beats live `d_LB = 6`)
-- `[[34, 11, 7]]_2` (degenerate extension, beats live `d_LB = 6`)
-- `[[55, 33, 6]]_2` (pure, beats live `d_LB = 5`)
-- `[[90, 60, 7]]_2` (pure, beats live `d_LB = 6`)
-- `[[99, 67, 7]]_2` (pure, beats live `d_LB = 6`)
-- `[[100, 67, 7]]_2` (degenerate extension, beats live `d_LB = 6`)
+### 1. Fifty New Qubit Stabilizer Code Records (`qec_codetables/`)
+Fifty strictly new `[[n, k, d]]_2` quantum stabilizer codes beating Markus Grassl's live `codetables.de` lower bounds (29 brand-new primary pure `GF(4)`-linear constructions + 21 ancilla-extension/subcode propagation records, all checked live against `codetables.de` on 20 Dec 2026):
+- **Distance `d = 9` (6 records):** `[[44, 12, 9]]_2`, `[[44, 11, 9]]_2`, `[[45, 12, 9]]_2`, `[[48, 14, 9]]_2`, `[[48, 13, 9]]_2`, `[[49, 14, 9]]_2` (beat live `d_LB = 8`)
+- **Distance `d = 8` (12 records):** `[[61, 29, 8]]_2`, `[[75, 39..41, 8]]_2`, `[[76, 41..42, 8]]_2`, `[[77, 42..43, 8]]_2`, `[[78, 43..44, 8]]_2`, `[[79, 44, 8]]_2`, `[[81, 45, 8]]_2` (beat live `d_LB = 7`)
+- **Distance `d = 7` (16 records):** `[[33, 11, 7]]_2`, `[[34, 11..12, 7]]_2`, `[[50, 24, 7]]_2`, `[[77, 47, 7]]_2`, `[[79, 49, 7]]_2`, `[[90, 60, 7]]_2`, `[[99, 67, 7]]_2`, `[[100, 67..68, 7]]_2`, `[[101, 68, 7]]_2`, `[[104, 71..72, 7]]_2`, `[[107, 75, 7]]_2`, `[[108, 75, 7]]_2`, `[[123, 89, 7]]_2`, `[[137, 103, 7]]_2` (beat live `d_LB = 6`)
+- **Distance `d = 6` (4 records):** `[[52, 30, 6]]_2`, `[[53, 30, 6]]_2`, `[[55, 33, 6]]_2`, `[[57, 35, 6]]_2` (beat live `d_LB = 5`)
+- **Distance `d = 5` (12 records):** `[[133, 111, 5]]_2`, `[[134, 111, 5]]_2`, `[[135, 112..113, 5]]_2`, `[[136, 113..114, 5]]_2`, `[[143, 120..121, 5]]_2`, `[[144, 121..122, 5]]_2`, `[[145, 122, 5]]_2` (beat live `d_LB = 4`)
 
-Verify (zero floats, zero asserts, two independent verifiers + Magma script):
+Full parameter table, constructions, and Magma replay script in `qec_codetables/README.md` and `qec_codetables/verify_records_magma.m`.
+
+Verify all 50 records (zero floats, zero asserts, two independent verifiers + 10/10 negative controls):
 ```bash
 python3 -W error qec_codetables/verify_qec_code.py
 python3 -W error qec_codetables/verify_qec_independent.py

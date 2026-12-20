@@ -9,9 +9,12 @@ Harness^2 Zero-Float Exact Verifier for Quantum Stabilizer Codes [[n, k, d]]_2.
   10 planted negative controls.
 """
 import ast
+import glob
 import hashlib
 import json
+import multiprocessing
 import os
+import re
 import sys
 import time
 
@@ -116,78 +119,186 @@ def build_syndrome_tables(hx, hz, xl, zl, n):
     return syn, lsyn
 
 
+_G_W4_CTX = None
+
+
+def _probe_w4_chunk(i_values):
+    syn, lsyn, tab_pure, tab_deg, n, pure = _G_W4_CTX
+    probes = 0
+    if pure:
+        for i in i_values:
+            si_row = syn[i]
+            for pi in range(3):
+                s1 = si_row[pi]
+                for j in range(i + 1, n):
+                    sj_row = syn[j]
+                    for pj in range(3):
+                        s2 = s1 ^ sj_row[pj]
+                        for k in range(j + 1, n):
+                            sk_row = syn[k]
+                            for pk in range(3):
+                                s3 = s2 ^ sk_row[pk]
+                                for l in range(k + 1, n):
+                                    sl_row = syn[l]
+                                    probes += 3
+                                    if (s3 ^ sl_row[0]) in tab_pure:
+                                        return False, probes
+                                    if (s3 ^ sl_row[1]) in tab_pure:
+                                        return False, probes
+                                    if (s3 ^ sl_row[2]) in tab_pure:
+                                        return False, probes
+    else:
+        for i in i_values:
+            si_row = syn[i]
+            li_row = lsyn[i]
+            for pi in range(3):
+                s1 = si_row[pi]
+                l1 = li_row[pi]
+                for j in range(i + 1, n):
+                    sj_row = syn[j]
+                    lj_row = lsyn[j]
+                    for pj in range(3):
+                        s2 = s1 ^ sj_row[pj]
+                        l2 = l1 ^ lj_row[pj]
+                        for k in range(j + 1, n):
+                            sk_row = syn[k]
+                            lk_row = lsyn[k]
+                            for pk in range(3):
+                                s3 = s2 ^ sk_row[pk]
+                                l3 = l2 ^ lk_row[pk]
+                                for l in range(k + 1, n):
+                                    sl_row = syn[l]
+                                    ll_row = lsyn[l]
+                                    probes += 3
+                                    for pl in range(3):
+                                        s4 = s3 ^ sl_row[pl]
+                                        if s4 in tab_deg:
+                                            if tab_deg[s4] != (l3 ^ ll_row[pl]):
+                                                return False, probes
+    return True, probes
+
+
 def check_distance_lower_bound(syn, lsyn, n, target_d, pure):
     """
     Exact exhaustive zero-symmetry proof that no v in C^perp \\ C has wt_Q(v) <= target_d - 1.
-    Uses the exact syndrome collision theorem:
-      Every nonzero Pauli v of weight <= w1 + w2 splits into v = u ^ w with
-      wt_Q(u) <= w1, wt_Q(w) <= w2, u != w, and syn(u) == syn(w).
-      For pure codes: any collision u != w violates d_pure >= target_d.
-      For degenerate codes: a collision u != w violates d >= target_d iff
-      lsyn(u) != lsyn(w) (i.e., u ^ w commutes with H but NOT with all logicals,
-      meaning u ^ w in C^perp \\ C).
-    Supports target_d in {5, 6, 7} (so w1 in {2, 3}, w2 in {2, 3}).
+    Supports target_d in {5, 6, 7, 8, 9} (so w1 in {2, 3, 4}, w2 in {2, 3, 4}).
     """
+    global _G_W4_CTX
     t = target_d - 1
     w1 = t // 2
     w2 = t - w1
-    if w1 > 3 or w2 > 3:
+    if w1 > 4 or w2 > 4:
         return False, "unsupported_target_d_for_exact_collision"
 
-    # Build exact table of all Paulis of weight <= w1:
-    # Map syn -> (lsyn, packed_pauli) for first representative.
-    # For pure codes: any duplicate syn is an immediate violation.
-    # For degenerate codes: all Paulis with same syn MUST have identical lsyn
-    # (otherwise their XOR is in C^perp \ C of weight <= 2*w1 <= t!).
-    tab = {0: (0, 0)}
     count_w1 = 1
-
-    for i in range(n):
-        for pi in range(3):
-            s1 = syn[i][pi]
-            l1 = lsyn[i][pi]
-            p1 = (pi + 1) << (2 * i)
-            count_w1 += 1
-            if s1 in tab:
-                if pure or tab[s1][0] != l1:
+    if pure:
+        tab_pure = {0}
+        tab_deg = None
+        for i in range(n):
+            si_row = syn[i]
+            for pi in range(3):
+                s1 = si_row[pi]
+                count_w1 += 1
+                if s1 in tab_pure:
                     return False, "low_weight_logical_in_w1_table"
-            else:
-                tab[s1] = (l1, p1)
-
-            if w1 < 2:
-                continue
-            for j in range(i + 1, n):
-                for pj in range(3):
-                    s2 = s1 ^ syn[j][pj]
-                    l2 = l1 ^ lsyn[j][pj]
-                    p2 = p1 | ((pj + 1) << (2 * j))
-                    count_w1 += 1
-                    if s2 in tab:
-                        if pure or tab[s2][0] != l2:
+                tab_pure.add(s1)
+                if w1 < 2:
+                    continue
+                for j in range(i + 1, n):
+                    sj_row = syn[j]
+                    for pj in range(3):
+                        s2 = s1 ^ sj_row[pj]
+                        count_w1 += 1
+                        if s2 in tab_pure:
                             return False, "low_weight_logical_in_w1_table"
-                    else:
-                        tab[s2] = (l2, p2)
-
-                    if w1 < 3:
-                        continue
-                    for k in range(j + 1, n):
-                        for pk in range(3):
-                            s3 = s2 ^ syn[k][pk]
-                            l3 = l2 ^ lsyn[k][pk]
-                            p3 = p2 | ((pk + 1) << (2 * k))
-                            count_w1 += 1
-                            if s3 in tab:
-                                if pure or tab[s3][0] != l3:
+                        tab_pure.add(s2)
+                        if w1 < 3:
+                            continue
+                        for k in range(j + 1, n):
+                            sk_row = syn[k]
+                            for pk in range(3):
+                                s3 = s2 ^ sk_row[pk]
+                                count_w1 += 1
+                                if s3 in tab_pure:
                                     return False, "low_weight_logical_in_w1_table"
-                            else:
-                                tab[s3] = (l3, p3)
+                                tab_pure.add(s3)
+                                if w1 < 4:
+                                    continue
+                                for l in range(k + 1, n):
+                                    sl_row = syn[l]
+                                    for pl in range(3):
+                                        s4 = s3 ^ sl_row[pl]
+                                        count_w1 += 1
+                                        if s4 in tab_pure:
+                                            return False, "low_weight_logical_in_w1_table"
+                                        tab_pure.add(s4)
+        distinct_cnt = len(tab_pure)
+    else:
+        tab_pure = None
+        tab_deg = {0: 0}
+        for i in range(n):
+            si_row = syn[i]
+            li_row = lsyn[i]
+            for pi in range(3):
+                s1 = si_row[pi]
+                l1 = li_row[pi]
+                count_w1 += 1
+                prev = tab_deg.get(s1)
+                if prev is not None:
+                    if prev != l1:
+                        return False, "low_weight_logical_in_w1_table"
+                else:
+                    tab_deg[s1] = l1
+                if w1 < 2:
+                    continue
+                for j in range(i + 1, n):
+                    sj_row = syn[j]
+                    lj_row = lsyn[j]
+                    for pj in range(3):
+                        s2 = s1 ^ sj_row[pj]
+                        l2 = l1 ^ lj_row[pj]
+                        count_w1 += 1
+                        prev = tab_deg.get(s2)
+                        if prev is not None:
+                            if prev != l2:
+                                return False, "low_weight_logical_in_w1_table"
+                        else:
+                            tab_deg[s2] = l2
+                        if w1 < 3:
+                            continue
+                        for k in range(j + 1, n):
+                            sk_row = syn[k]
+                            lk_row = lsyn[k]
+                            for pk in range(3):
+                                s3 = s2 ^ sk_row[pk]
+                                l3 = l2 ^ lk_row[pk]
+                                count_w1 += 1
+                                prev = tab_deg.get(s3)
+                                if prev is not None:
+                                    if prev != l3:
+                                        return False, "low_weight_logical_in_w1_table"
+                                else:
+                                    tab_deg[s3] = l3
+                                if w1 < 4:
+                                    continue
+                                for l in range(k + 1, n):
+                                    sl_row = syn[l]
+                                    ll_row = lsyn[l]
+                                    for pl in range(3):
+                                        s4 = s3 ^ sl_row[pl]
+                                        l4 = l3 ^ ll_row[pl]
+                                        count_w1 += 1
+                                        prev = tab_deg.get(s4)
+                                        if prev is not None:
+                                            if prev != l4:
+                                                return False, "low_weight_logical_in_w1_table"
+                                        else:
+                                            tab_deg[s4] = l4
+        distinct_cnt = len(tab_deg)
 
-    # If w2 == w1, every pair (u, w) with wt(u) <= w1, wt(w) <= w1 was ALREADY checked!
     if w2 == w1:
-        return True, {"table_entries": count_w1, "distinct_syndromes": len(tab), "w2_probes": 0}
+        return True, {"table_entries": count_w1, "distinct_syndromes": distinct_cnt, "w2_probes": 0}
 
-    # Otherwise w2 == w1 + 1 (specifically w1 == 2, w2 == 3 for target_d == 6):
-    # Probe all exact weight-3 Paulis against tab (which holds all weight <= 2 Paulis).
     probes = 0
     if w2 == 3:
         for i in range(n):
@@ -202,11 +313,33 @@ def check_distance_lower_bound(syn, lsyn, n, target_d, pure):
                             for pk in range(3):
                                 s3 = s2 ^ syn[k][pk]
                                 probes += 1
-                                if s3 in tab:
-                                    l3 = l2 ^ lsyn[k][pk]
-                                    if pure or tab[s3][0] != l3:
+                                if pure:
+                                    if s3 in tab_pure:
                                         return False, "low_weight_logical_in_w2_probe"
-    return True, {"table_entries": count_w1, "distinct_syndromes": len(tab), "w2_probes": probes}
+                                else:
+                                    prev = tab_deg.get(s3)
+                                    if prev is not None and prev != (l2 ^ lsyn[k][pk]):
+                                        return False, "low_weight_logical_in_w2_probe"
+    elif w2 == 4:
+        _G_W4_CTX = (syn, lsyn, tab_pure, tab_deg, n, pure)
+        nworkers = min(8, os.cpu_count() or 1)
+        chunks = [[] for _ in range(nworkers)]
+        for i in range(n - 3):
+            chunks[i % nworkers].append(i)
+        chunks = [c for c in chunks if c]
+        if nworkers > 1 and "fork" in multiprocessing.get_all_start_methods():
+            ctx = multiprocessing.get_context("fork")
+            with ctx.Pool(processes=len(chunks)) as pool:
+                results = pool.map(_probe_w4_chunk, chunks)
+        else:
+            results = [_probe_w4_chunk(c) for c in chunks]
+        _G_W4_CTX = None
+        for ok_c, p_c in results:
+            probes += p_c
+            if not ok_c:
+                return False, "low_weight_logical_in_w2_probe"
+
+    return True, {"table_entries": count_w1, "distinct_syndromes": distinct_cnt, "w2_probes": probes}
 
 
 def verify_certificate(obj):
@@ -434,14 +567,12 @@ def main():
         sys.exit(1)
 
     base_dir = os.path.dirname(script_path)
-    cert_files = [
-        os.path.join(base_dir, "record_33_11_7.json"),
-        os.path.join(base_dir, "record_34_11_7.json"),
-        os.path.join(base_dir, "record_55_33_6.json"),
-        os.path.join(base_dir, "record_90_60_7.json"),
-        os.path.join(base_dir, "record_99_67_7.json"),
-        os.path.join(base_dir, "record_100_67_7.json"),
-    ]
+    def _sort_key(p):
+        m = re.search(r"record_(\d+)_(\d+)_(\d+)\.json$", p)
+        if m:
+            return (int(m.group(1)), int(m.group(2)), int(m.group(3)))
+        return (9999, 9999, 9999)
+    cert_files = sorted(glob.glob(os.path.join(base_dir, "record_*.json")), key=_sort_key)
     if len(sys.argv) > 1:
         cert_files = sys.argv[1:]
 
