@@ -178,16 +178,80 @@ def _probe_w4_chunk(i_values):
     return True, probes
 
 
+def _probe_w5_chunk(ij_pairs):
+    syn, lsyn, tab_pure, tab_deg, n, pure = _G_W4_CTX
+    probes = 0
+    if pure:
+        for i, j in ij_pairs:
+            si_row = syn[i]
+            sj_row = syn[j]
+            for pi in range(3):
+                s1 = si_row[pi]
+                for pj in range(3):
+                    s2 = s1 ^ sj_row[pj]
+                    for k in range(j + 1, n):
+                        sk_row = syn[k]
+                        for pk in range(3):
+                            s3 = s2 ^ sk_row[pk]
+                            for l in range(k + 1, n):
+                                sl_row = syn[l]
+                                for pl in range(3):
+                                    s4 = s3 ^ sl_row[pl]
+                                    for m in range(l + 1, n):
+                                        sm_row = syn[m]
+                                        probes += 3
+                                        if (s4 ^ sm_row[0]) in tab_pure:
+                                            return False, probes
+                                        if (s4 ^ sm_row[1]) in tab_pure:
+                                            return False, probes
+                                        if (s4 ^ sm_row[2]) in tab_pure:
+                                            return False, probes
+    else:
+        for i, j in ij_pairs:
+            si_row = syn[i]
+            sj_row = syn[j]
+            li_row = lsyn[i]
+            lj_row = lsyn[j]
+            for pi in range(3):
+                s1 = si_row[pi]
+                l1 = li_row[pi]
+                for pj in range(3):
+                    s2 = s1 ^ sj_row[pj]
+                    l2 = l1 ^ lj_row[pj]
+                    for k in range(j + 1, n):
+                        sk_row = syn[k]
+                        lk_row = lsyn[k]
+                        for pk in range(3):
+                            s3 = s2 ^ sk_row[pk]
+                            l3 = l2 ^ lk_row[pk]
+                            for l in range(k + 1, n):
+                                sl_row = syn[l]
+                                ll_row = lsyn[l]
+                                for pl in range(3):
+                                    s4 = s3 ^ sl_row[pl]
+                                    l4 = l3 ^ ll_row[pl]
+                                    for m in range(l + 1, n):
+                                        sm_row = syn[m]
+                                        lm_row = lsyn[m]
+                                        probes += 3
+                                        for pm in range(3):
+                                            s5 = s4 ^ sm_row[pm]
+                                            if s5 in tab_deg:
+                                                if tab_deg[s5] != (l4 ^ lm_row[pm]):
+                                                    return False, probes
+    return True, probes
+
+
 def check_distance_lower_bound(syn, lsyn, n, target_d, pure):
     """
     Exact exhaustive zero-symmetry proof that no v in C^perp \\ C has wt_Q(v) <= target_d - 1.
-    Supports target_d in {5, 6, 7, 8, 9} (so w1 in {2, 3, 4}, w2 in {2, 3, 4}).
+    Supports target_d in {5, 6, 7, 8, 9, 10} (so w1 in {2, 3, 4}, w2 in {2, 3, 4, 5}).
     """
     global _G_W4_CTX
     t = target_d - 1
     w1 = t // 2
     w2 = t - w1
-    if w1 > 4 or w2 > 4:
+    if w1 > 4 or w2 > 5:
         return False, "unsupported_target_d_for_exact_collision"
 
     count_w1 = 1
@@ -333,6 +397,27 @@ def check_distance_lower_bound(syn, lsyn, n, target_d, pure):
                 results = pool.map(_probe_w4_chunk, chunks)
         else:
             results = [_probe_w4_chunk(c) for c in chunks]
+        _G_W4_CTX = None
+        for ok_c, p_c in results:
+            probes += p_c
+            if not ok_c:
+                return False, "low_weight_logical_in_w2_probe"
+    elif w2 == 5:
+        _G_W4_CTX = (syn, lsyn, tab_pure, tab_deg, n, pure)
+        nworkers = min(8, os.cpu_count() or 1)
+        chunks = [[] for _ in range(nworkers)]
+        idx_p = 0
+        for i in range(n - 4):
+            for j in range(i + 1, n - 3):
+                chunks[idx_p % nworkers].append((i, j))
+                idx_p += 1
+        chunks = [c for c in chunks if c]
+        if nworkers > 1 and "fork" in multiprocessing.get_all_start_methods():
+            ctx = multiprocessing.get_context("fork")
+            with ctx.Pool(processes=len(chunks)) as pool:
+                results = pool.map(_probe_w5_chunk, chunks)
+        else:
+            results = [_probe_w5_chunk(c) for c in chunks]
         _G_W4_CTX = None
         for ok_c, p_c in results:
             probes += p_c

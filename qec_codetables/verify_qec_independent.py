@@ -100,8 +100,89 @@ def _ind_probe_w4_chunk(i_values):
     return True, probes, triv_coll
 
 
-def _build_radix_index(sorted_syns, r):
-    nbits = 20 if r >= 20 else r
+def _ind_probe_w5_chunk(ij_pairs):
+    col_syn, col_qsyn, bucket_starts, sorted_syns, sorted_qsyns, r_shift, n, pure = _G_IND_CTX
+    probes = 0
+    triv_coll = 0
+    if pure:
+        for i, j in ij_pairs:
+            si_row = col_syn[i]
+            sj_row = col_syn[j]
+            for pi in range(3):
+                s1 = si_row[pi]
+                for pj in range(3):
+                    s2 = s1 ^ sj_row[pj]
+                    for m in range(j + 1, n):
+                        sm_row = col_syn[m]
+                        for pm in range(3):
+                            s3 = s2 ^ sm_row[pm]
+                            for l in range(m + 1, n):
+                                sl_row = col_syn[l]
+                                for pl in range(3):
+                                    s4 = s3 ^ sl_row[pl]
+                                    for q5 in range(l + 1, n):
+                                        sq_row = col_syn[q5]
+                                        probes += 3
+                                        for pq in range(3):
+                                            s5 = s4 ^ sq_row[pq]
+                                            b = s5 >> r_shift
+                                            lo = bucket_starts[b]
+                                            hi = bucket_starts[b + 1]
+                                            while lo < hi:
+                                                v = sorted_syns[lo]
+                                                if v == s5:
+                                                    return False, probes, triv_coll
+                                                if v > s5:
+                                                    break
+                                                lo += 1
+    else:
+        for i, j in ij_pairs:
+            si_row = col_syn[i]
+            sj_row = col_syn[j]
+            qi_row = col_qsyn[i]
+            qj_row = col_qsyn[j]
+            for pi in range(3):
+                s1 = si_row[pi]
+                q1 = qi_row[pi]
+                for pj in range(3):
+                    s2 = s1 ^ sj_row[pj]
+                    q2 = q1 ^ qj_row[pj]
+                    for m in range(j + 1, n):
+                        sm_row = col_syn[m]
+                        qm_row = col_qsyn[m]
+                        for pm in range(3):
+                            s3 = s2 ^ sm_row[pm]
+                            q3 = q2 ^ qm_row[pm]
+                            for l in range(m + 1, n):
+                                sl_row = col_syn[l]
+                                ql_row = col_qsyn[l]
+                                for pl in range(3):
+                                    s4 = s3 ^ sl_row[pl]
+                                    q4 = q3 ^ ql_row[pl]
+                                    for q5 in range(l + 1, n):
+                                        sq_row = col_syn[q5]
+                                        qq_row = col_qsyn[q5]
+                                        probes += 3
+                                        for pq in range(3):
+                                            s5 = s4 ^ sq_row[pq]
+                                            b = s5 >> r_shift
+                                            lo = bucket_starts[b]
+                                            hi = bucket_starts[b + 1]
+                                            while lo < hi:
+                                                v = sorted_syns[lo]
+                                                if v == s5:
+                                                    if sorted_qsyns[lo] != (q4 ^ qq_row[pq]):
+                                                        return False, probes, triv_coll
+                                                    triv_coll += 1
+                                                    break
+                                                if v > s5:
+                                                    break
+                                                lo += 1
+    return True, probes, triv_coll
+
+
+def _build_radix_index(sorted_syns, r, max_bits=20):
+    nbits = max_bits if r >= max_bits else r
     r_shift = r - nbits
     nbuckets = 1 << nbits
     starts = array.array("I", [0]) * (nbuckets + 1)
@@ -380,13 +461,13 @@ def verify_code_clean_room(cert_path):
     t = d - 1
     w1 = t // 2
     w2 = t - w1
-    if w1 > 4 or w2 > 4:
+    if w1 > 4 or w2 > 5:
         return False, "unsupported_distance_for_exact_collision"
 
     if r > 24:
         # Zero-hashing Timsort / radix-bucketed exact syndrome collision proof for large r
         if pure:
-            if w1 == 4 and w2 == 4:
+            if w1 == 4 and (w2 == 4 or w2 == 5):
                 # 256-bucket radix partition + Timsort per bucket (zero hashing!)
                 bshift = r - 8
                 buckets = [[] for _ in range(256)]
@@ -424,7 +505,34 @@ def verify_code_clean_room(cert_path):
                     for idx in range(1, len(bkt)):
                         if bkt[idx] == bkt[idx - 1]:
                             return False, "sorted_pure_collision"
-                dist_info = {"mode": "radix_sorted_zero_hash_pure", "w1_checked": total_w1, "w2_probes": 0}
+                probes = 0
+                if w2 == 5:
+                    sorted_arr = array.array("Q")
+                    for bkt in buckets:
+                        sorted_arr.extend(bkt)
+                    buckets = None
+                    starts, r_shift = _build_radix_index(sorted_arr, r, max_bits=23)
+                    _G_IND_CTX = (col_syn, col_qsyn, starts, sorted_arr, None, r_shift, n, True)
+                    nworkers = min(8, os.cpu_count() or 1)
+                    chunks = [[] for _ in range(nworkers)]
+                    idx_p = 0
+                    for i in range(n - 4):
+                        for j in range(i + 1, n - 3):
+                            chunks[idx_p % nworkers].append((i, j))
+                            idx_p += 1
+                    chunks = [c for c in chunks if c]
+                    if nworkers > 1 and "fork" in multiprocessing.get_all_start_methods():
+                        ctx = multiprocessing.get_context("fork")
+                        with ctx.Pool(processes=len(chunks)) as pool:
+                            results = pool.map(_ind_probe_w5_chunk, chunks)
+                    else:
+                        results = [_ind_probe_w5_chunk(c) for c in chunks]
+                    _G_IND_CTX = None
+                    for ok_c, p_c, _ in results:
+                        probes += p_c
+                        if not ok_c:
+                            return False, "radix_probe_w5_pure_collision"
+                dist_info = {"mode": "radix_sorted_zero_hash_pure", "w1_checked": total_w1, "w2_probes": probes}
             else:
                 syns = array.array("Q", [0])
                 for i in range(n):
@@ -475,7 +583,7 @@ def verify_code_clean_room(cert_path):
             # Degenerate code: pack (syn << shift) | qsyn as exact Python big-int and sort (zero hashing!)
             shift = 2 * k
             mask_q = (1 << shift) - 1
-            if w1 == 4 and w2 == 4:
+            if w1 == 4 and (w2 == 4 or w2 == 5):
                 bshift = r - 8
                 buckets = [[] for _ in range(256)]
                 buckets[0].append(0)
@@ -522,10 +630,45 @@ def verify_code_clean_room(cert_path):
                             if (bkt[idx - 1] & mask_q) != (bkt[idx] & mask_q):
                                 return False, "sorted_degenerate_nontrivial_logical"
                             collisions_in_c += 1
+                probes = 0
+                if w2 == 5:
+                    dedup_syns = array.array("Q")
+                    dedup_qsyns = array.array("Q")
+                    prev_s = -1
+                    for bkt in buckets:
+                        for item in bkt:
+                            cur_s = item >> shift
+                            if cur_s != prev_s:
+                                dedup_syns.append(cur_s)
+                                dedup_qsyns.append(item & mask_q)
+                                prev_s = cur_s
+                    buckets = None
+                    starts, r_shift = _build_radix_index(dedup_syns, r, max_bits=23)
+                    _G_IND_CTX = (col_syn, col_qsyn, starts, dedup_syns, dedup_qsyns, r_shift, n, False)
+                    nworkers = min(8, os.cpu_count() or 1)
+                    chunks = [[] for _ in range(nworkers)]
+                    idx_p = 0
+                    for i in range(n - 4):
+                        for j in range(i + 1, n - 3):
+                            chunks[idx_p % nworkers].append((i, j))
+                            idx_p += 1
+                    chunks = [c for c in chunks if c]
+                    if nworkers > 1 and "fork" in multiprocessing.get_all_start_methods():
+                        ctx = multiprocessing.get_context("fork")
+                        with ctx.Pool(processes=len(chunks)) as pool:
+                            results = pool.map(_ind_probe_w5_chunk, chunks)
+                    else:
+                        results = [_ind_probe_w5_chunk(c) for c in chunks]
+                    _G_IND_CTX = None
+                    for ok_c, p_c, tc_c in results:
+                        probes += p_c
+                        collisions_in_c += tc_c
+                        if not ok_c:
+                            return False, "radix_probe_w5_degenerate_logical"
                 dist_info = {
                     "mode": "radix_sorted_zero_hash_degenerate",
                     "w1_checked": total_w1,
-                    "w2_probes": 0,
+                    "w2_probes": probes,
                     "trivial_stabilizer_collisions": collisions_in_c,
                 }
             else:
