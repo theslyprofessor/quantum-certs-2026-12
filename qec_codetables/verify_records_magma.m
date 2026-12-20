@@ -1,7 +1,7 @@
-// Self-contained Magma verification script for 98 qubit stabilizer code records on codetables.de
-// Contains all 59 primary pure GF(4)-linear Hermitian self-orthogonal codes
-// (which together with 39 direct ancilla-extension / subcode propagation children
-//  improve 98 live codetables.de cells).
+// Self-contained Magma verification script for 114 qubit stabilizer code records on codetables.de
+// Contains all 65 primary pure GF(4)-linear Hermitian self-orthogonal codes
+// (which together with 49 direct ancilla-extension / subcode propagation children
+//  improve 114 live codetables.de cells).
 // Convention: F<w> := GF(4) with w^2 + w + 1 = 0; Hermitian inner product sum a_i * b_i^2 = 0.
 
 F<w> := GF(4);
@@ -153,6 +153,21 @@ assert IsZero(G_C_36_6_9 * Transpose(G_C_36_6_9_conj));
 assert Dimension(C_36_6_9) eq 15;
 Q_C_36_6_9 := QuantumCode(C_36_6_9);
 printf "C_36_6_9: [[%o, %o, %o]]_2 (expected [[36, 6, 9]]_2)\n", Length(Q_C_36_6_9), Dimension(Q_C_36_6_9), MinimumWeight(Q_C_36_6_9);
+
+// [[36, 26, 4]]_2 (live codetables.de [3, 4]): GF(4)-linear Hermitian self-orthogonal 7-quasi-twisted (x^5 - w, 1-bordered, s=5) code [PRIMARY]
+G_C_36_26_4 := Matrix(F, 5, 36, [
+  [w,1,w^2,0,w,w^2,w^2,0,w,0,1,w^2,w^2,w,w^2,1,w^2,0,1,0,w,w,w,1,w^2,w,0,1,1,1,1,0,1,0,w,1],
+  [w^2,w,1,w^2,0,0,w^2,w^2,0,w,1,1,w^2,w^2,w,0,1,w^2,0,1,1,w,w,w,1,w,w,0,1,1,w^2,1,0,1,0,w^2],
+  [0,w^2,w,1,w^2,w^2,0,w^2,w^2,0,w^2,1,1,w^2,w^2,w,0,1,w^2,0,w,1,w,w,w,w,w,w,0,1,0,w^2,1,0,1,w],
+  [1,0,w^2,w,1,0,w^2,0,w^2,w^2,1,w^2,1,1,w^2,0,w,0,1,w^2,w^2,w,1,w,w,w,w,w,w,0,w,0,w^2,1,0,1],
+  [w,1,0,w^2,w,1,0,w^2,0,w^2,1,1,w^2,1,1,1,0,w,0,1,w^2,w^2,w,1,w,0,w,w,w,w,0,w,0,w^2,1,w^2]
+]);
+C_36_26_4 := LinearCode(G_C_36_26_4);
+G_C_36_26_4_conj := Matrix(F, 5, 36, [x^2 : x in Eltseq(G_C_36_26_4)]);
+assert IsZero(G_C_36_26_4 * Transpose(G_C_36_26_4_conj));
+assert Dimension(C_36_26_4) eq 5;
+Q_C_36_26_4 := QuantumCode(C_36_26_4);
+printf "C_36_26_4: [[%o, %o, %o]]_2 (expected [[36, 26, 4]]_2)\n", Length(Q_C_36_26_4), Dimension(Q_C_36_26_4), MinimumWeight(Q_C_36_26_4);
 
 // [[38, 6, 9]]_2 (live codetables.de [8, 12]): GF(4)-linear Hermitian self-orthogonal 5-quasi-cyclic (x^7 - 1, 3-bordered, s=16) code [PRIMARY]
 G_C_38_6_9 := Matrix(F, 16, 38, [
@@ -322,6 +337,32 @@ assert Dimension(C_44_12_9) eq 16;
 Q_C_44_12_9 := QuantumCode(C_44_12_9);
 printf "C_44_12_9: [[%o, %o, %o]]_2 (expected [[44, 12, 9]]_2)\n", Length(Q_C_44_12_9), Dimension(Q_C_44_12_9), MinimumWeight(Q_C_44_12_9);
 
+// [[45, 13, 9]]_2 (live codetables.de [8, 12]): GF(4)-linear Hermitian self-orthogonal 3-quasi-cyclic (x^15 - 1, s=16) code [PRIMARY]
+G_C_45_13_9 := Matrix(F, 16, 45, [
+  [w^2,1,w^2,w^2,0,0,1,1,w^2,w,w,w^2,w^2,w^2,w,w,w,w,1,1,w,0,0,w,w,w^2,w^2,0,w^2,w^2,1,0,1,w^2,0,0,w^2,0,w,1,w,w,w^2,w^2,w^2],
+  [w,w^2,1,w^2,w^2,0,0,1,1,w^2,w,w,w^2,w^2,w^2,w^2,w,w,w,1,1,w,0,0,w,w,w^2,w^2,0,w^2,w^2,1,0,1,w^2,0,0,w^2,0,w,1,w,w,w^2,w^2],
+  [w^2,w,w^2,1,w^2,w^2,0,0,1,1,w^2,w,w,w^2,w^2,w^2,w^2,w,w,w,1,1,w,0,0,w,w,w^2,w^2,0,w^2,w^2,1,0,1,w^2,0,0,w^2,0,w,1,w,w,w^2],
+  [w^2,w^2,w,w^2,1,w^2,w^2,0,0,1,1,w^2,w,w,w^2,0,w^2,w^2,w,w,w,1,1,w,0,0,w,w,w^2,w^2,w^2,w^2,w^2,1,0,1,w^2,0,0,w^2,0,w,1,w,w],
+  [w^2,w^2,w^2,w,w^2,1,w^2,w^2,0,0,1,1,w^2,w,w,w^2,0,w^2,w^2,w,w,w,1,1,w,0,0,w,w,w^2,w,w^2,w^2,w^2,1,0,1,w^2,0,0,w^2,0,w,1,w],
+  [w,w^2,w^2,w^2,w,w^2,1,w^2,w^2,0,0,1,1,w^2,w,w^2,w^2,0,w^2,w^2,w,w,w,1,1,w,0,0,w,w,w,w,w^2,w^2,w^2,1,0,1,w^2,0,0,w^2,0,w,1],
+  [w,w,w^2,w^2,w^2,w,w^2,1,w^2,w^2,0,0,1,1,w^2,w,w^2,w^2,0,w^2,w^2,w,w,w,1,1,w,0,0,w,1,w,w,w^2,w^2,w^2,1,0,1,w^2,0,0,w^2,0,w],
+  [w^2,w,w,w^2,w^2,w^2,w,w^2,1,w^2,w^2,0,0,1,1,w,w,w^2,w^2,0,w^2,w^2,w,w,w,1,1,w,0,0,w,1,w,w,w^2,w^2,w^2,1,0,1,w^2,0,0,w^2,0],
+  [1,w^2,w,w,w^2,w^2,w^2,w,w^2,1,w^2,w^2,0,0,1,0,w,w,w^2,w^2,0,w^2,w^2,w,w,w,1,1,w,0,0,w,1,w,w,w^2,w^2,w^2,1,0,1,w^2,0,0,w^2],
+  [1,1,w^2,w,w,w^2,w^2,w^2,w,w^2,1,w^2,w^2,0,0,0,0,w,w,w^2,w^2,0,w^2,w^2,w,w,w,1,1,w,w^2,0,w,1,w,w,w^2,w^2,w^2,1,0,1,w^2,0,0],
+  [0,1,1,w^2,w,w,w^2,w^2,w^2,w,w^2,1,w^2,w^2,0,w,0,0,w,w,w^2,w^2,0,w^2,w^2,w,w,w,1,1,0,w^2,0,w,1,w,w,w^2,w^2,w^2,1,0,1,w^2,0],
+  [0,0,1,1,w^2,w,w,w^2,w^2,w^2,w,w^2,1,w^2,w^2,1,w,0,0,w,w,w^2,w^2,0,w^2,w^2,w,w,w,1,0,0,w^2,0,w,1,w,w,w^2,w^2,w^2,1,0,1,w^2],
+  [w^2,0,0,1,1,w^2,w,w,w^2,w^2,w^2,w,w^2,1,w^2,1,1,w,0,0,w,w,w^2,w^2,0,w^2,w^2,w,w,w,w^2,0,0,w^2,0,w,1,w,w,w^2,w^2,w^2,1,0,1],
+  [w^2,w^2,0,0,1,1,w^2,w,w,w^2,w^2,w^2,w,w^2,1,w,1,1,w,0,0,w,w,w^2,w^2,0,w^2,w^2,w,w,1,w^2,0,0,w^2,0,w,1,w,w,w^2,w^2,w^2,1,0],
+  [w^2,w^2,0,1,w,1,1,0,w,w^2,w,w,0,w^2,1,w^2,1,w^2,w^2,0,1,w,1,1,0,w,w^2,w,w,0,w,1,1,0,w,w^2,w,w,0,w^2,1,w^2,w^2,0,1],
+  [1,w^2,w^2,0,1,w,1,1,0,w,w^2,w,w,0,w^2,0,w^2,1,w^2,w^2,0,1,w,1,1,0,w,w^2,w,w,1,w,1,1,0,w,w^2,w,w,0,w^2,1,w^2,w^2,0]
+]);
+C_45_13_9 := LinearCode(G_C_45_13_9);
+G_C_45_13_9_conj := Matrix(F, 16, 45, [x^2 : x in Eltseq(G_C_45_13_9)]);
+assert IsZero(G_C_45_13_9 * Transpose(G_C_45_13_9_conj));
+assert Dimension(C_45_13_9) eq 16;
+Q_C_45_13_9 := QuantumCode(C_45_13_9);
+printf "C_45_13_9: [[%o, %o, %o]]_2 (expected [[45, 13, 9]]_2)\n", Length(Q_C_45_13_9), Dimension(Q_C_45_13_9), MinimumWeight(Q_C_45_13_9);
+
 // [[45, 17, 8]]_2 (live codetables.de [7, 10]): GF(4)-linear Hermitian self-orthogonal 3-quasi-cyclic (x^15 - 1, s=14) code [PRIMARY]
 G_C_45_17_8 := Matrix(F, 14, 45, [
   [1,w^2,w,0,w^2,w^2,0,w^2,1,w^2,1,0,w,w^2,1,0,1,w,1,w,w^2,w^2,w,w^2,w^2,w,w,0,0,w,1,w,1,w^2,1,w,0,1,w^2,w^2,w,w^2,0,w,0],
@@ -469,6 +510,30 @@ assert IsZero(G_C_48_14_9 * Transpose(G_C_48_14_9_conj));
 assert Dimension(C_48_14_9) eq 17;
 Q_C_48_14_9 := QuantumCode(C_48_14_9);
 printf "C_48_14_9: [[%o, %o, %o]]_2 (expected [[48, 14, 9]]_2)\n", Length(Q_C_48_14_9), Dimension(Q_C_48_14_9), MinimumWeight(Q_C_48_14_9);
+
+// [[48, 20, 8]]_2 (live codetables.de [7, 10]): GF(4)-linear Hermitian self-orthogonal 4-quasi-cyclic (x^11 - 1, 4-bordered, Dihedral D_11, s=14) code [PRIMARY]
+G_C_48_20_8 := Matrix(F, 14, 48, [
+  [1,0,0,0,0,0,0,0,0,0,0,0,0,w,w^2,w^2,0,0,w^2,w^2,w,0,w,w^2,1,1,0,1,1,0,1,1,w^2,w,0,1,w^2,w,w,w,w,w^2,1,0,1,0,0,0],
+  [0,1,0,0,0,0,0,0,0,0,0,0,0,0,w,w^2,w^2,0,0,w^2,w^2,w,w^2,w,w^2,1,1,0,1,1,0,1,1,0,w,0,1,w^2,w,w,w,w,w^2,1,1,0,0,0],
+  [0,0,1,0,0,0,0,0,0,0,0,w,0,0,0,w,w^2,w^2,0,0,w^2,w^2,1,w^2,w,w^2,1,1,0,1,1,0,1,1,0,w,0,1,w^2,w,w,w,w,w^2,1,0,0,0],
+  [0,0,0,1,0,0,0,0,0,0,0,w^2,w,0,0,0,w,w^2,w^2,0,0,w^2,1,1,w^2,w,w^2,1,1,0,1,1,0,w^2,1,0,w,0,1,w^2,w,w,w,w,1,0,0,0],
+  [0,0,0,0,1,0,0,0,0,0,0,w^2,w^2,w,0,0,0,w,w^2,w^2,0,0,0,1,1,w^2,w,w^2,1,1,0,1,1,w,w^2,1,0,w,0,1,w^2,w,w,w,1,0,0,0],
+  [0,0,0,0,0,1,0,0,0,0,0,0,w^2,w^2,w,0,0,0,w,w^2,w^2,0,1,0,1,1,w^2,w,w^2,1,1,0,1,w,w,w^2,1,0,w,0,1,w^2,w,w,1,0,0,0],
+  [0,0,0,0,0,0,1,0,0,0,0,0,0,w^2,w^2,w,0,0,0,w,w^2,w^2,1,1,0,1,1,w^2,w,w^2,1,1,0,w,w,w,w^2,1,0,w,0,1,w^2,w,1,0,0,0],
+  [0,0,0,0,0,0,0,1,0,0,0,w^2,0,0,w^2,w^2,w,0,0,0,w,w^2,0,1,1,0,1,1,w^2,w,w^2,1,1,w,w,w,w,w^2,1,0,w,0,1,w^2,1,0,0,0],
+  [0,0,0,0,0,0,0,0,1,0,0,w^2,w^2,0,0,w^2,w^2,w,0,0,0,w,1,0,1,1,0,1,1,w^2,w,w^2,1,w^2,w,w,w,w,w^2,1,0,w,0,1,1,0,0,0],
+  [0,0,0,0,0,0,0,0,0,1,0,w,w^2,w^2,0,0,w^2,w^2,w,0,0,0,1,1,0,1,1,0,1,1,w^2,w,w^2,1,w^2,w,w,w,w,w^2,1,0,w,0,1,0,0,0],
+  [0,0,0,0,0,0,0,0,0,0,1,0,w,w^2,w^2,0,0,w^2,w^2,w,0,0,w^2,1,1,0,1,1,0,1,1,w^2,w,0,1,w^2,w,w,w,w,w^2,1,0,w,1,0,0,0],
+  [0,0,0,0,0,0,0,0,0,0,0,w,w,w,w,w,w,w,w,w,w,w,w^2,w^2,w^2,w^2,w^2,w^2,w^2,w^2,w^2,w^2,w^2,w^2,w^2,w^2,w^2,w^2,w^2,w^2,w^2,w^2,w^2,w^2,0,1,0,0],
+  [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,w,w,w,w,w,w,w,w,w,w,w,0,0,1,0],
+  [w^2,w^2,w^2,w^2,w^2,w^2,w^2,w^2,w^2,w^2,w^2,w^2,w^2,w^2,w^2,w^2,w^2,w^2,w^2,w^2,w^2,w^2,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1]
+]);
+C_48_20_8 := LinearCode(G_C_48_20_8);
+G_C_48_20_8_conj := Matrix(F, 14, 48, [x^2 : x in Eltseq(G_C_48_20_8)]);
+assert IsZero(G_C_48_20_8 * Transpose(G_C_48_20_8_conj));
+assert Dimension(C_48_20_8) eq 14;
+Q_C_48_20_8 := QuantumCode(C_48_20_8);
+printf "C_48_20_8: [[%o, %o, %o]]_2 (expected [[48, 20, 8]]_2)\n", Length(Q_C_48_20_8), Dimension(Q_C_48_20_8), MinimumWeight(Q_C_48_20_8);
 
 // [[49, 15, 9]]_2 (live codetables.de [8, 12]): GF(4)-linear Hermitian self-orthogonal 7-quasi-cyclic (x^7 - 1, s=17) code [PRIMARY]
 G_C_49_15_9 := Matrix(F, 17, 49, [
@@ -766,6 +831,36 @@ assert Dimension(C_57_35_6) eq 11;
 Q_C_57_35_6 := QuantumCode(C_57_35_6);
 printf "C_57_35_6: [[%o, %o, %o]]_2 (expected [[57, 35, 6]]_2)\n", Length(Q_C_57_35_6), Dimension(Q_C_57_35_6), MinimumWeight(Q_C_57_35_6);
 
+// [[58, 18, 10]]_2 (live codetables.de [9, 14]): GF(4)-linear Hermitian self-orthogonal 3-quasi-cyclic (x^19 - 1, 1-bordered, s=20) code [PRIMARY]
+G_C_58_18_10 := Matrix(F, 20, 58, [
+  [w,w,w,w,w,w,w,w,w,w,w,w,w,w,w,w,w,w,w,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,w^2,w^2,w^2,w^2,w^2,w^2,w^2,w^2,w^2,w^2,w^2,w^2,w^2,w^2,w^2,w^2,w^2,w^2,w^2,1],
+  [w,w,w,w,w,w,w,w,w,w,w,w,w,w,w,w,w,w,w,w,w,w,w,w,w,w,w,w,w,w,w,w,w,w,w,w,w,w,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
+  [w,w,0,w^2,w^2,w^2,w^2,0,0,w^2,w,1,0,w^2,w^2,w^2,w,w,w^2,0,0,1,0,0,w,0,1,1,1,w,w^2,w,w^2,1,1,1,0,w^2,1,0,w^2,w^2,w^2,0,1,0,w^2,w,1,1,w,w^2,1,0,0,w^2,1,0],
+  [w^2,w,w,0,w^2,w^2,w^2,w^2,0,0,w^2,w,1,0,w^2,w^2,w^2,w,w,w^2,0,0,1,0,0,w,0,1,1,1,w,w^2,w,w^2,1,1,1,0,1,1,0,w^2,w^2,w^2,0,1,0,w^2,w,1,1,w,w^2,1,0,0,w^2,0],
+  [w,w^2,w,w,0,w^2,w^2,w^2,w^2,0,0,w^2,w,1,0,w^2,w^2,w^2,w,0,w^2,0,0,1,0,0,w,0,1,1,1,w,w^2,w,w^2,1,1,1,w^2,1,1,0,w^2,w^2,w^2,0,1,0,w^2,w,1,1,w,w^2,1,0,0,0],
+  [w,w,w^2,w,w,0,w^2,w^2,w^2,w^2,0,0,w^2,w,1,0,w^2,w^2,w^2,1,0,w^2,0,0,1,0,0,w,0,1,1,1,w,w^2,w,w^2,1,1,0,w^2,1,1,0,w^2,w^2,w^2,0,1,0,w^2,w,1,1,w,w^2,1,0,0],
+  [w^2,w,w,w^2,w,w,0,w^2,w^2,w^2,w^2,0,0,w^2,w,1,0,w^2,w^2,1,1,0,w^2,0,0,1,0,0,w,0,1,1,1,w,w^2,w,w^2,1,0,0,w^2,1,1,0,w^2,w^2,w^2,0,1,0,w^2,w,1,1,w,w^2,1,0],
+  [w^2,w^2,w,w,w^2,w,w,0,w^2,w^2,w^2,w^2,0,0,w^2,w,1,0,w^2,1,1,1,0,w^2,0,0,1,0,0,w,0,1,1,1,w,w^2,w,w^2,1,0,0,w^2,1,1,0,w^2,w^2,w^2,0,1,0,w^2,w,1,1,w,w^2,0],
+  [w^2,w^2,w^2,w,w,w^2,w,w,0,w^2,w^2,w^2,w^2,0,0,w^2,w,1,0,w^2,1,1,1,0,w^2,0,0,1,0,0,w,0,1,1,1,w,w^2,w,w^2,1,0,0,w^2,1,1,0,w^2,w^2,w^2,0,1,0,w^2,w,1,1,w,0],
+  [0,w^2,w^2,w^2,w,w,w^2,w,w,0,w^2,w^2,w^2,w^2,0,0,w^2,w,1,w,w^2,1,1,1,0,w^2,0,0,1,0,0,w,0,1,1,1,w,w^2,w,w^2,1,0,0,w^2,1,1,0,w^2,w^2,w^2,0,1,0,w^2,w,1,1,0],
+  [1,0,w^2,w^2,w^2,w,w,w^2,w,w,0,w^2,w^2,w^2,w^2,0,0,w^2,w,w^2,w,w^2,1,1,1,0,w^2,0,0,1,0,0,w,0,1,1,1,w,1,w,w^2,1,0,0,w^2,1,1,0,w^2,w^2,w^2,0,1,0,w^2,w,1,0],
+  [1,w,w,0,w^2,w^2,w,w^2,w,1,1,0,1,w^2,0,0,w^2,w,1,w^2,0,1,w^2,1,1,w,1,w^2,0,0,0,w,1,0,1,1,0,w,w,w,w^2,0,1,w^2,w,w,w,1,w^2,w^2,w,0,1,w,1,w,0,0],
+  [1,1,w,w,0,w^2,w^2,w,w^2,w,1,1,0,1,w^2,0,0,w^2,w,w,w^2,0,1,w^2,1,1,w,1,w^2,0,0,0,w,1,0,1,1,0,0,w,w,w^2,0,1,w^2,w,w,w,1,w^2,w^2,w,0,1,w,1,w,0],
+  [w,1,1,w,w,0,w^2,w^2,w,w^2,w,1,1,0,1,w^2,0,0,w^2,0,w,w^2,0,1,w^2,1,1,w,1,w^2,0,0,0,w,1,0,1,1,w,0,w,w,w^2,0,1,w^2,w,w,w,1,w^2,w^2,w,0,1,w,1,0],
+  [w^2,w,1,1,w,w,0,w^2,w^2,w,w^2,w,1,1,0,1,w^2,0,0,1,0,w,w^2,0,1,w^2,1,1,w,1,w^2,0,0,0,w,1,0,1,1,w,0,w,w,w^2,0,1,w^2,w,w,w,1,w^2,w^2,w,0,1,w,0],
+  [0,w^2,w,1,1,w,w,0,w^2,w^2,w,w^2,w,1,1,0,1,w^2,0,1,1,0,w,w^2,0,1,w^2,1,1,w,1,w^2,0,0,0,w,1,0,w,1,w,0,w,w,w^2,0,1,w^2,w,w,w,1,w^2,w^2,w,0,1,0],
+  [0,0,w^2,w,1,1,w,w,0,w^2,w^2,w,w^2,w,1,1,0,1,w^2,0,1,1,0,w,w^2,0,1,w^2,1,1,w,1,w^2,0,0,0,w,1,1,w,1,w,0,w,w,w^2,0,1,w^2,w,w,w,1,w^2,w^2,w,0,0],
+  [w^2,0,0,w^2,w,1,1,w,w,0,w^2,w^2,w,w^2,w,1,1,0,1,1,0,1,1,0,w,w^2,0,1,w^2,1,1,w,1,w^2,0,0,0,w,0,1,w,1,w,0,w,w,w^2,0,1,w^2,w,w,w,1,w^2,w^2,w,0],
+  [1,w^2,0,0,w^2,w,1,1,w,w,0,w^2,w^2,w,w^2,w,1,1,0,w,1,0,1,1,0,w,w^2,0,1,w^2,1,1,w,1,w^2,0,0,0,w,0,1,w,1,w,0,w,w,w^2,0,1,w^2,w,w,w,1,w^2,w^2,0],
+  [0,1,w^2,0,0,w^2,w,1,1,w,w,0,w^2,w^2,w,w^2,w,1,1,0,w,1,0,1,1,0,w,w^2,0,1,w^2,1,1,w,1,w^2,0,0,w^2,w,0,1,w,1,w,0,w,w,w^2,0,1,w^2,w,w,w,1,w^2,0]
+]);
+C_58_18_10 := LinearCode(G_C_58_18_10);
+G_C_58_18_10_conj := Matrix(F, 20, 58, [x^2 : x in Eltseq(G_C_58_18_10)]);
+assert IsZero(G_C_58_18_10 * Transpose(G_C_58_18_10_conj));
+assert Dimension(C_58_18_10) eq 20;
+Q_C_58_18_10 := QuantumCode(C_58_18_10);
+printf "C_58_18_10: [[%o, %o, %o]]_2 (expected [[58, 18, 10]]_2)\n", Length(Q_C_58_18_10), Dimension(Q_C_58_18_10), MinimumWeight(Q_C_58_18_10);
+
 // [[58, 22, 9]]_2 (live codetables.de [8, 13]): GF(4)-linear Hermitian self-orthogonal 5-quasi-twisted (x^11 - w, 3-bordered, s=18) code [PRIMARY]
 G_C_58_22_9 := Matrix(F, 18, 58, [
   [1,0,0,0,0,0,0,0,0,0,0,0,0,w,w^2,1,0,w,1,0,1,w,w,w^2,1,w,w^2,1,1,w^2,w^2,w^2,1,w,0,w^2,w^2,w,1,w^2,0,0,w,w^2,0,w,w^2,0,w,w,w^2,w,0,0,0,1,0,0],
@@ -815,6 +910,36 @@ assert Dimension(C_58_36_6) eq 11;
 Q_C_58_36_6 := QuantumCode(C_58_36_6);
 printf "C_58_36_6: [[%o, %o, %o]]_2 (expected [[58, 36, 6]]_2)\n", Length(Q_C_58_36_6), Dimension(Q_C_58_36_6), MinimumWeight(Q_C_58_36_6);
 
+// [[59, 19, 10]]_2 (live codetables.de [9, 14]): GF(4)-linear Hermitian self-orthogonal 3-quasi-cyclic (x^19 - 1, 2-bordered, s=20) code [PRIMARY]
+G_C_59_19_10 := Matrix(F, 20, 59, [
+  [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,w^2,w],
+  [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,w,w,w,w,w,w,w,w,w,w,w,w,w,w,w,w,w,w,w,w,w,w,w,w,w,w,w,w,w,w,w,w,w,w,w,w,w,w,w,0],
+  [0,1,0,1,w^2,1,w^2,0,w,w,w,w,w,w,0,w^2,0,0,w,0,w^2,w,w,0,w,0,w,w^2,1,w,w^2,1,1,w^2,1,1,0,w^2,w^2,w,w,1,w,w^2,w,0,0,w,0,w,1,1,w,1,w^2,w^2,w,0,0],
+  [w,0,1,0,1,w^2,1,w^2,0,w,w,w,w,w,w,0,w^2,0,0,w^2,0,w^2,w,w,0,w,0,w,w^2,1,w,w^2,1,1,w^2,1,1,0,w,w^2,w,w,1,w,w^2,w,0,0,w,0,w,1,1,w,1,w^2,w^2,0,0],
+  [0,w,0,1,0,1,w^2,1,w^2,0,w,w,w,w,w,w,0,w^2,0,0,w^2,0,w^2,w,w,0,w,0,w,w^2,1,w,w^2,1,1,w^2,1,1,w^2,w,w^2,w,w,1,w,w^2,w,0,0,w,0,w,1,1,w,1,w^2,0,0],
+  [0,0,w,0,1,0,1,w^2,1,w^2,0,w,w,w,w,w,w,0,w^2,1,0,w^2,0,w^2,w,w,0,w,0,w,w^2,1,w,w^2,1,1,w^2,1,w^2,w^2,w,w^2,w,w,1,w,w^2,w,0,0,w,0,w,1,1,w,1,0,0],
+  [w^2,0,0,w,0,1,0,1,w^2,1,w^2,0,w,w,w,w,w,w,0,1,1,0,w^2,0,w^2,w,w,0,w,0,w,w^2,1,w,w^2,1,1,w^2,1,w^2,w^2,w,w^2,w,w,1,w,w^2,w,0,0,w,0,w,1,1,w,0,0],
+  [0,w^2,0,0,w,0,1,0,1,w^2,1,w^2,0,w,w,w,w,w,w,w^2,1,1,0,w^2,0,w^2,w,w,0,w,0,w,w^2,1,w,w^2,1,1,w,1,w^2,w^2,w,w^2,w,w,1,w,w^2,w,0,0,w,0,w,1,1,0,0],
+  [w,0,w^2,0,0,w,0,1,0,1,w^2,1,w^2,0,w,w,w,w,w,1,w^2,1,1,0,w^2,0,w^2,w,w,0,w,0,w,w^2,1,w,w^2,1,1,w,1,w^2,w^2,w,w^2,w,w,1,w,w^2,w,0,0,w,0,w,1,0,0],
+  [w,w,0,w^2,0,0,w,0,1,0,1,w^2,1,w^2,0,w,w,w,w,1,1,w^2,1,1,0,w^2,0,w^2,w,w,0,w,0,w,w^2,1,w,w^2,1,1,w,1,w^2,w^2,w,w^2,w,w,1,w,w^2,w,0,0,w,0,w,0,0],
+  [w,w,w,0,w^2,0,0,w,0,1,0,1,w^2,1,w^2,0,w,w,w,w^2,1,1,w^2,1,1,0,w^2,0,w^2,w,w,0,w,0,w,w^2,1,w,w,1,1,w,1,w^2,w^2,w,w^2,w,w,1,w,w^2,w,0,0,w,0,0,0],
+  [0,1,w^2,0,w^2,w,1,w,1,w,1,w^2,0,w^2,w,0,1,w^2,w,w^2,w^2,w^2,1,w^2,1,w^2,w,1,w^2,0,0,w^2,0,w^2,1,1,0,w^2,1,w^2,w,w^2,1,0,w^2,w^2,w^2,w^2,0,w,0,w^2,w,w^2,1,1,w,0,0],
+  [w,0,1,w^2,0,w^2,w,1,w,1,w,1,w^2,0,w^2,w,0,1,w^2,w^2,w^2,w^2,w^2,1,w^2,1,w^2,w,1,w^2,0,0,w^2,0,w^2,1,1,0,w,1,w^2,w,w^2,1,0,w^2,w^2,w^2,w^2,0,w,0,w^2,w,w^2,1,1,0,0],
+  [w^2,w,0,1,w^2,0,w^2,w,1,w,1,w,1,w^2,0,w^2,w,0,1,0,w^2,w^2,w^2,w^2,1,w^2,1,w^2,w,1,w^2,0,0,w^2,0,w^2,1,1,1,w,1,w^2,w,w^2,1,0,w^2,w^2,w^2,w^2,0,w,0,w^2,w,w^2,1,0,0],
+  [1,w^2,w,0,1,w^2,0,w^2,w,1,w,1,w,1,w^2,0,w^2,w,0,1,0,w^2,w^2,w^2,w^2,1,w^2,1,w^2,w,1,w^2,0,0,w^2,0,w^2,1,1,1,w,1,w^2,w,w^2,1,0,w^2,w^2,w^2,w^2,0,w,0,w^2,w,w^2,0,0],
+  [0,1,w^2,w,0,1,w^2,0,w^2,w,1,w,1,w,1,w^2,0,w^2,w,1,1,0,w^2,w^2,w^2,w^2,1,w^2,1,w^2,w,1,w^2,0,0,w^2,0,w^2,w^2,1,1,w,1,w^2,w,w^2,1,0,w^2,w^2,w^2,w^2,0,w,0,w^2,w,0,0],
+  [w,0,1,w^2,w,0,1,w^2,0,w^2,w,1,w,1,w,1,w^2,0,w^2,w^2,1,1,0,w^2,w^2,w^2,w^2,1,w^2,1,w^2,w,1,w^2,0,0,w^2,0,w,w^2,1,1,w,1,w^2,w,w^2,1,0,w^2,w^2,w^2,w^2,0,w,0,w^2,0,0],
+  [w^2,w,0,1,w^2,w,0,1,w^2,0,w^2,w,1,w,1,w,1,w^2,0,0,w^2,1,1,0,w^2,w^2,w^2,w^2,1,w^2,1,w^2,w,1,w^2,0,0,w^2,w^2,w,w^2,1,1,w,1,w^2,w,w^2,1,0,w^2,w^2,w^2,w^2,0,w,0,0,0],
+  [0,w^2,w,0,1,w^2,w,0,1,w^2,0,w^2,w,1,w,1,w,1,w^2,w^2,0,w^2,1,1,0,w^2,w^2,w^2,w^2,1,w^2,1,w^2,w,1,w^2,0,0,0,w^2,w,w^2,1,1,w,1,w^2,w,w^2,1,0,w^2,w^2,w^2,w^2,0,w,0,0],
+  [w^2,0,w^2,w,0,1,w^2,w,0,1,w^2,0,w^2,w,1,w,1,w,1,0,w^2,0,w^2,1,1,0,w^2,w^2,w^2,w^2,1,w^2,1,w^2,w,1,w^2,0,w,0,w^2,w,w^2,1,1,w,1,w^2,w,w^2,1,0,w^2,w^2,w^2,w^2,0,0,0]
+]);
+C_59_19_10 := LinearCode(G_C_59_19_10);
+G_C_59_19_10_conj := Matrix(F, 20, 59, [x^2 : x in Eltseq(G_C_59_19_10)]);
+assert IsZero(G_C_59_19_10 * Transpose(G_C_59_19_10_conj));
+assert Dimension(C_59_19_10) eq 20;
+Q_C_59_19_10 := QuantumCode(C_59_19_10);
+printf "C_59_19_10: [[%o, %o, %o]]_2 (expected [[59, 19, 10]]_2)\n", Length(Q_C_59_19_10), Dimension(Q_C_59_19_10), MinimumWeight(Q_C_59_19_10);
+
 // [[59, 31, 7]]_2 (live codetables.de [6, 10]): GF(4)-linear Hermitian self-orthogonal 5-quasi-twisted (x^11 - w, 4-bordered, s=14) code [PRIMARY]
 G_C_59_31_7 := Matrix(F, 14, 59, [
   [1,0,0,0,0,0,0,0,0,0,0,1,1,w^2,0,0,w,w^2,0,0,w^2,0,1,w^2,1,0,w,w,1,w^2,w,w^2,1,w,w^2,0,1,w,0,w^2,w^2,1,w,1,0,1,0,w^2,w,1,w^2,0,1,w,0,1,0,0,0],
@@ -838,6 +963,29 @@ assert IsZero(G_C_59_31_7 * Transpose(G_C_59_31_7_conj));
 assert Dimension(C_59_31_7) eq 14;
 Q_C_59_31_7 := QuantumCode(C_59_31_7);
 printf "C_59_31_7: [[%o, %o, %o]]_2 (expected [[59, 31, 7]]_2)\n", Length(Q_C_59_31_7), Dimension(Q_C_59_31_7), MinimumWeight(Q_C_59_31_7);
+
+// [[60, 34, 7]]_2 (live codetables.de [6, 9]): GF(4)-linear Hermitian self-orthogonal 4-quasi-cyclic (x^15 - 1, s=13) code [PRIMARY]
+G_C_60_34_7 := Matrix(F, 13, 60, [
+  [0,0,0,1,w^2,1,w,1,w,w,0,1,0,0,1,1,0,w^2,w,1,0,0,w,0,w,w^2,w,0,w,w,0,1,w^2,w^2,w^2,0,0,0,0,0,0,1,w,0,1,w,0,w,w^2,w^2,w,w^2,1,1,0,w,w^2,0,w^2,w^2],
+  [1,0,0,0,1,w^2,1,w,1,w,w,0,1,0,0,w,1,0,w^2,w,1,0,0,w,0,w,w^2,w,0,w,1,0,1,w^2,w^2,w^2,0,0,0,0,0,0,1,w,0,w^2,w,0,w,w^2,w^2,w,w^2,1,1,0,w,w^2,0,w^2],
+  [0,1,0,0,0,1,w^2,1,w,1,w,w,0,1,0,w,w,1,0,w^2,w,1,0,0,w,0,w,w^2,w,0,0,1,0,1,w^2,w^2,w^2,0,0,0,0,0,0,1,w,w^2,w^2,w,0,w,w^2,w^2,w,w^2,1,1,0,w,w^2,0],
+  [0,0,1,0,0,0,1,w^2,1,w,1,w,w,0,1,0,w,w,1,0,w^2,w,1,0,0,w,0,w,w^2,w,w,0,1,0,1,w^2,w^2,w^2,0,0,0,0,0,0,1,0,w^2,w^2,w,0,w,w^2,w^2,w,w^2,1,1,0,w,w^2],
+  [1,0,0,1,0,0,0,1,w^2,1,w,1,w,w,0,w,0,w,w,1,0,w^2,w,1,0,0,w,0,w,w^2,1,w,0,1,0,1,w^2,w^2,w^2,0,0,0,0,0,0,w^2,0,w^2,w^2,w,0,w,w^2,w^2,w,w^2,1,1,0,w],
+  [0,1,0,0,1,0,0,0,1,w^2,1,w,1,w,w,w^2,w,0,w,w,1,0,w^2,w,1,0,0,w,0,w,0,1,w,0,1,0,1,w^2,w^2,w^2,0,0,0,0,0,w,w^2,0,w^2,w^2,w,0,w,w^2,w^2,w,w^2,1,1,0],
+  [w,0,1,0,0,1,0,0,0,1,w^2,1,w,1,w,w,w^2,w,0,w,w,1,0,w^2,w,1,0,0,w,0,0,0,1,w,0,1,0,1,w^2,w^2,w^2,0,0,0,0,0,w,w^2,0,w^2,w^2,w,0,w,w^2,w^2,w,w^2,1,1],
+  [w,w,0,1,0,0,1,0,0,0,1,w^2,1,w,1,0,w,w^2,w,0,w,w,1,0,w^2,w,1,0,0,w,0,0,0,1,w,0,1,0,1,w^2,w^2,w^2,0,0,0,1,0,w,w^2,0,w^2,w^2,w,0,w,w^2,w^2,w,w^2,1],
+  [1,w,w,0,1,0,0,1,0,0,0,1,w^2,1,w,w,0,w,w^2,w,0,w,w,1,0,w^2,w,1,0,0,0,0,0,0,1,w,0,1,0,1,w^2,w^2,w^2,0,0,1,1,0,w,w^2,0,w^2,w^2,w,0,w,w^2,w^2,w,w^2],
+  [w,1,w,w,0,1,0,0,1,0,0,0,1,w^2,1,0,w,0,w,w^2,w,0,w,w,1,0,w^2,w,1,0,0,0,0,0,0,1,w,0,1,0,1,w^2,w^2,w^2,0,w^2,1,1,0,w,w^2,0,w^2,w^2,w,0,w,w^2,w^2,w],
+  [1,w,1,w,w,0,1,0,0,1,0,0,0,1,w^2,0,0,w,0,w,w^2,w,0,w,w,1,0,w^2,w,1,0,0,0,0,0,0,1,w,0,1,0,1,w^2,w^2,w^2,w,w^2,1,1,0,w,w^2,0,w^2,w^2,w,0,w,w^2,w^2],
+  [w^2,1,w,1,w,w,0,1,0,0,1,0,0,0,1,1,0,0,w,0,w,w^2,w,0,w,w,1,0,w^2,w,w^2,0,0,0,0,0,0,1,w,0,1,0,1,w^2,w^2,w^2,w,w^2,1,1,0,w,w^2,0,w^2,w^2,w,0,w,w^2],
+  [1,w^2,1,w,1,w,w,0,1,0,0,1,0,0,0,w,1,0,0,w,0,w,w^2,w,0,w,w,1,0,w^2,w^2,w^2,0,0,0,0,0,0,1,w,0,1,0,1,w^2,w^2,w^2,w,w^2,1,1,0,w,w^2,0,w^2,w^2,w,0,w]
+]);
+C_60_34_7 := LinearCode(G_C_60_34_7);
+G_C_60_34_7_conj := Matrix(F, 13, 60, [x^2 : x in Eltseq(G_C_60_34_7)]);
+assert IsZero(G_C_60_34_7 * Transpose(G_C_60_34_7_conj));
+assert Dimension(C_60_34_7) eq 13;
+Q_C_60_34_7 := QuantumCode(C_60_34_7);
+printf "C_60_34_7: [[%o, %o, %o]]_2 (expected [[60, 34, 7]]_2)\n", Length(Q_C_60_34_7), Dimension(Q_C_60_34_7), MinimumWeight(Q_C_60_34_7);
 
 // [[61, 29, 8]]_2 (live codetables.de [7, 11]): GF(4)-linear Hermitian self-orthogonal 4-quasi-cyclic (x^15 - 1, 1-bordered, s=16) code [PRIMARY]
 G_C_61_29_8 := Matrix(F, 16, 61, [
@@ -1420,23 +1568,33 @@ printf "C_144_122_5: [[%o, %o, %o]]_2 (expected [[144, 122, 5]]_2)\n", Length(Q_
 //   [[44, 11, 9]]_2 (live [8, 12]): 1-qubit subcode of [[44, 12, 9]]_2 (adding logical Z_L^(0) to stabilizer) [PROPAGATION]
 //   [[45, 12, 9]]_2 (live [8, 12]): 1-qubit ancilla extension (Z_44) of [[44, 12, 9]]_2 [PROPAGATION]
 //   [[46, 9, 10]]_2 (live [9, 14]): 1-qubit subcode of [[46, 10, 10]]_2 (adding logical Z_L^(0) to stabilizer) [PROPAGATION]
+//   [[46, 13, 9]]_2 (live [8, 12]): 1-qubit ancilla extension (Z_45) of [[45, 13, 9]]_2 [PROPAGATION]
 //   [[46, 17, 8]]_2 (live [7, 11]): 1-qubit ancilla extension (Z_45) of [[45, 17, 8]]_2 [PROPAGATION]
 //   [[47, 9, 10]]_2 (live [9, 14]): 1-qubit subcode of [[47, 10, 10]]_2 (adding logical Z_L^(0) to stabilizer) [PROPAGATION]
 //   [[47, 10, 10]]_2 (live [9, 14]): 1-qubit ancilla extension (Z_46) of [[46, 10, 10]]_2 [PROPAGATION]
+//   [[47, 13, 9]]_2 (live [8, 13]): 1-qubit ancilla extension (Z_46) of [[46, 13, 9]]_2 [PROPAGATION]
 //   [[47, 17, 8]]_2 (live [7, 11]): 1-qubit ancilla extension (Z_46) of [[46, 17, 8]]_2 [PROPAGATION]
 //   [[48, 9, 10]]_2 (live [9, 14]): 1-qubit subcode of [[48, 10, 10]]_2 (adding logical Z_L^(0) to stabilizer) [PROPAGATION]
 //   [[48, 13, 9]]_2 (live [8, 13]): 1-qubit subcode of [[48, 14, 9]]_2 (adding logical Z_L^(0) to stabilizer) [PROPAGATION]
+//   [[48, 19, 8]]_2 (live [7, 10]): 1-qubit subcode of [[48, 20, 8]]_2 (adding logical Z_L^(0) to stabilizer) [PROPAGATION]
 //   [[49, 10, 10]]_2 (live [9, 14]): 1-qubit ancilla extension (Z_48) of [[48, 10, 10]]_2 [PROPAGATION]
 //   [[49, 14, 9]]_2 (live [8, 13]): 1-qubit ancilla extension (Z_48) of [[48, 14, 9]]_2 [PROPAGATION]
+//   [[49, 20, 8]]_2 (live [7, 10]): 1-qubit ancilla extension (Z_48) of [[48, 20, 8]]_2 [PROPAGATION]
 //   [[50, 15, 9]]_2 (live [8, 13]): 1-qubit ancilla extension (Z_49) of [[49, 15, 9]]_2 [PROPAGATION]
 //   [[52, 31, 6]]_2 (live [5, 7]): 1-qubit subcode of [[52, 32, 6]]_2 (adding logical Z_L^(0) to stabilizer) [PROPAGATION]
 //   [[53, 30, 6]]_2 (live [5, 8]): 1-qubit ancilla extension (Z_52) of [[52, 30, 6]]_2 [PROPAGATION]
+//   [[53, 32, 6]]_2 (live [5, 7]): 1-qubit ancilla extension (Z_52) of existing [[52, 32, 6]]_2 [PROPAGATION]
 //   [[56, 29, 7]]_2 (live [6, 9]): 1-qubit subcode of [[56, 30, 7]]_2 (adding logical Z_L^(0) to stabilizer) [PROPAGATION]
 //   [[57, 30, 7]]_2 (live [6, 9]): 1-qubit ancilla extension (Z_56) of [[56, 30, 7]]_2 [PROPAGATION]
 //   [[58, 21, 9]]_2 (live [8, 13]): 1-qubit ancilla extension (Z_57) of [[57, 21, 9]]_2 [PROPAGATION]
 //   [[58, 31, 7]]_2 (live [6, 9]): 1-qubit ancilla extension (Z_57) of [[57, 31, 7]]_2 [PROPAGATION]
+//   [[59, 18, 10]]_2 (live [9, 15]): 1-qubit ancilla extension (Z_58) of [[58, 18, 10]]_2 [PROPAGATION]
 //   [[59, 22, 9]]_2 (live [8, 13]): 1-qubit ancilla extension (Z_58) of [[58, 22, 9]]_2 [PROPAGATION]
 //   [[59, 36, 6]]_2 (live [5, 8]): 1-qubit ancilla extension (Z_58) of [[58, 36, 6]]_2 [PROPAGATION]
+//   [[60, 19, 10]]_2 (live [9, 15]): 1-qubit ancilla extension (Z_59) of [[59, 19, 10]]_2 [PROPAGATION]
+//   [[60, 33, 7]]_2 (live [6, 9]): 1-qubit subcode of [[60, 34, 7]]_2 (adding logical Z_L^(0) to stabilizer) [PROPAGATION]
+//   [[61, 34, 7]]_2 (live [6, 9]): 1-qubit ancilla extension (Z_60) of [[60, 34, 7]]_2 [PROPAGATION]
+//   [[62, 34, 7]]_2 (live [6, 10]): 1-qubit ancilla extension (Z_61) of [[61, 34, 7]]_2 [PROPAGATION]
 //   [[75, 40, 8]]_2 (live [7, 12]): 1-qubit subcode of [[75, 41, 8]]_2 (adding logical Z_L^(0) to stabilizer) [PROPAGATION]
 //   [[76, 41, 8]]_2 (live [7, 12]): 1-qubit ancilla extension (Z_75) of [[75, 41, 8]]_2 [PROPAGATION]
 //   [[77, 42, 8]]_2 (live [7, 12]): 1-qubit subcode of [[77, 43, 8]]_2 (adding logical Z_L^(0) to stabilizer) [PROPAGATION]
