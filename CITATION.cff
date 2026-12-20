@@ -1,0 +1,38 @@
+cff-version: 1.2.0
+title: "Zero-Float Certified Quantum Coding, Many-Body Coherence, and Nonlocality Certificates"
+message: "If you use these quantum error-correcting code constructions, many-body coherence bounds, Bell nonlocality witnesses, or zero-float verifiers, please cite this repository using the metadata from this file."
+type: software
+version: "1.0.0"
+date-released: "2026-12-20"
+license: MIT
+authors:
+  - family-names: Tiruviluamala
+    given-names: Nakul
+    email: ntiruviluamala@swccd.edu
+    affiliation: "Southwestern College; University of California, San Diego"
+repository-code: "https://github.com/theslyprofessor/quantum-certs-2026-12"
+url: "https://github.com/theslyprofessor/quantum-certs-2026-12"
+abstract: >-
+  Machine-checkable, zero-float certified quantum information results across three
+  independent domains: (1) 114 new [[n, k, d]]_2 qubit stabilizer code records
+  (65 primary pure GF(4)-linear constructions plus 49 ancilla-extension/subcode
+  propagation records across n = 23..145) beating live codetables.de lower bounds,
+  including 98 strict world-firsts with zero prior public hits and the provably
+  optimal cell closure [[36, 26, 4]]_2, verified by two independent zero-float
+  Python verifiers, a Magma replay script, and 10/10 planted negative controls;
+  (2) strict sharpenings of Gopalakrishnan and Vasseur (arXiv:2610.20724) for all
+  finite q >= 1 U_q(sl_2)-symmetric chains (324/169 = 1.917x Mazur boost at q = 5;
+  4.0x at q = 1) and the crystal limit q = infinity (3.270038x exact sharpening);
+  and (3) an explicit finite-dimensional rational Pythagorean-triple quantum
+  strategy (d = 1801) for the Collins-Gisin I_3322 Bell inequality paired with an
+  exact rational NPA-3 upper-bound certificate and 10/10 negative controls.
+keywords:
+  - quantum error correction
+  - stabilizer codes
+  - codetables
+  - many-body quantum coherence
+  - Mazur bound
+  - Bell nonlocality
+  - I3322 inequality
+  - exact rational certification
+  - zero-float verification
