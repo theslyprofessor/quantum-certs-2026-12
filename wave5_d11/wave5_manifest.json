@@ -1,0 +1,102 @@
+{
+  "wave": "flagship-qec-wave5",
+  "date": "2026-12-21",
+  "strict_world_firsts": 6,
+  "primary_count": 4,
+  "propagation_count": 2,
+  "planted_negative_controls": "8/8 REJECTED",
+  "literature_crosscheck": {
+    "codetables_de": "All 6 strictly beat live codetables.de/QECC/QECC.php?q=4 lower bounds (10 -> 11)",
+    "existing_repo_quantum_certs_push": "Zero d=11 codes in /tmp/quantum-certs-push/qec_codetables/ (all 6 strictly new)",
+    "girard_arXiv_2611_08744": "Untouched (Girard covers n >= 53; all 6 Wave-5 records have 44 <= n <= 50)",
+    "luo_arXiv_2611_07962": "Untouched (opb-p8 covers n <= 28; all 6 Wave-5 records have 44 <= n <= 50)",
+    "marchesi_qecc": "Untouched (Marchesi covers n >= 83)",
+    "polloli_2026": "Untouched (Polloli covers [[61, 33, 7]]_2)"
+  },
+  "records": [
+    {
+      "name": "[[44, 4, 11]]_2",
+      "n": 44,
+      "k": 4,
+      "d": 11,
+      "role": "Primary",
+      "pure": true,
+      "codetables_live_lb": 10,
+      "codetables_live_ub": 14,
+      "construction": "GF(4)-linear Hermitian self-orthogonal 4-quasi-twisted (x^11 - w, s=20) code [PRIMARY]",
+      "bz_proof": "PASS_EXACT_BZ [[44, 4, >=11]]_2 s=20 kp=24 ov=4",
+      "sha256": "8aa7b5a5b8901018c0cac631072ca08cfd512fb0a462dc6a2e34e4727386353c",
+      "file": "record_44_4_11.json"
+    },
+    {
+      "name": "[[46, 6, 11]]_2",
+      "n": 46,
+      "k": 6,
+      "d": 11,
+      "role": "Primary",
+      "pure": true,
+      "codetables_live_lb": 10,
+      "codetables_live_ub": 15,
+      "construction": "GF(4)-linear Hermitian self-orthogonal 3-quasi-cyclic (x^15 - 1, 1-bordered, s=20) code [PRIMARY]",
+      "bz_proof": "PASS_EXACT_BZ [[46, 6, >=11]]_2 s=20 kp=26 ov=6",
+      "sha256": "d3b50bab0813a46d5e331b443b4b5cbd4880e40f7d63c6aecb858611a73faaa4",
+      "file": "record_46_6_11.json"
+    },
+    {
+      "name": "[[49, 7, 11]]_2",
+      "n": 49,
+      "k": 7,
+      "d": 11,
+      "role": "Primary",
+      "pure": true,
+      "codetables_live_lb": 10,
+      "codetables_live_ub": 15,
+      "construction": "GF(4)-linear Hermitian self-orthogonal 7-quasi-cyclic (x^7 - 1, s=21) code [PRIMARY]",
+      "bz_proof": "PASS_EXACT_BZ [[49, 7, >=11]]_2 s=21 kp=28 ov=7",
+      "sha256": "6da490fc0a5cb58eb41d052c935c41351fc17d52fc706e49d717ac18dc05d98c",
+      "file": "record_49_7_11.json"
+    },
+    {
+      "name": "[[50, 8, 11]]_2",
+      "n": 50,
+      "k": 8,
+      "d": 11,
+      "role": "Primary",
+      "pure": true,
+      "codetables_live_lb": 10,
+      "codetables_live_ub": 15,
+      "construction": "GF(4)-linear Hermitian self-orthogonal 5-quasi-cyclic (x^9 - 1, 5-bordered, s=21) code [PRIMARY]",
+      "bz_proof": "PASS_EXACT_BZ [[50, 8, >=11]]_2 s=21 kp=29 ov=8",
+      "sha256": "718eefc2676a72ae45f9a9d6c56e14fb288bf3f45901701fbfd58711dbda9220",
+      "file": "record_50_8_11.json"
+    },
+    {
+      "name": "[[47, 6, 11]]_2",
+      "n": 47,
+      "k": 6,
+      "d": 11,
+      "role": "Propagation (Ancilla Ext)",
+      "pure": false,
+      "codetables_live_lb": 10,
+      "codetables_live_ub": 15,
+      "construction": "1-qubit ancilla extension (Z_46) of [[46, 6, 11]]_2 [PROPAGATION]",
+      "bz_proof": "Inherited exact d=11 from [[46,6,11]]_2 + Z_46",
+      "sha256": "c74042c6c8f12d89bc7e276d590ef168bf376a0ca7d06600baa70b663c626359",
+      "file": "record_47_6_11.json"
+    },
+    {
+      "name": "[[50, 7, 11]]_2",
+      "n": 50,
+      "k": 7,
+      "d": 11,
+      "role": "Propagation (Pure Subcode)",
+      "pure": true,
+      "codetables_live_lb": 10,
+      "codetables_live_ub": 16,
+      "construction": "Pure 1-qubit subcode of [[50, 8, 11]]_2 (adding logical Z_L^(0) to stabilizer) [PROPAGATION]",
+      "bz_proof": "Inherited pure d>=11 from [[50,8,11]]_2 + exact wt-11 witness",
+      "sha256": "271206063062277aee5072d6716d74917bab7487d9f1231cd1cbbcb0254c912d",
+      "file": "record_50_7_11.json"
+    }
+  ]
+}

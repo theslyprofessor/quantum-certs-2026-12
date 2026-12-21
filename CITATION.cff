@@ -2,8 +2,8 @@ cff-version: 1.2.0
 title: "Zero-Float Certified Quantum Coding, Many-Body Coherence, and Nonlocality Certificates"
 message: "If you use these quantum error-correcting code constructions, many-body coherence bounds, Bell nonlocality witnesses, or zero-float verifiers, please cite this repository using the metadata from this file."
 type: software
-version: "1.0.0"
-date-released: "2026-12-20"
+version: "1.1.0"
+date-released: "2026-12-21"
 license: MIT
 authors:
   - family-names: Tiruviluamala
@@ -15,12 +15,15 @@ repository-code: "https://github.com/theslyprofessor/quantum-certs-2026-12"
 url: "https://github.com/theslyprofessor/quantum-certs-2026-12"
 abstract: >-
   Machine-checkable, zero-float certified quantum information results across three
-  independent domains: (1) 114 new [[n, k, d]]_2 qubit stabilizer code records
-  (65 primary pure GF(4)-linear constructions plus 49 ancilla-extension/subcode
-  propagation records across n = 23..145) beating live codetables.de lower bounds,
-  including 98 strict world-firsts with zero prior public hits and the provably
-  optimal cell closure [[36, 26, 4]]_2, verified by two independent zero-float
-  Python verifiers, a Magma replay script, and 10/10 planted negative controls;
+  independent domains: (1) 123 new [[n, k, d]]_2 qubit stabilizer code records
+  (70 primary pure GF(4)-linear constructions plus 53 ancilla-extension/subcode
+  propagation records across n = 23..145 and d = 4..11) beating live codetables.de
+  lower bounds, including 103 strict world-firsts with zero prior public hits
+  (6 distance-11 5-error-correcting records [[44, 4, 11]]_2 through [[50, 8, 11]]_2,
+  11 at d = 10, 22 at d = 9, 20 at d = 8) and 4 provably optimal PG(4,4) d = 4
+  closures transparently credited to Bartoli et al. (2010), verified by zero-float
+  Python verifiers, exact Brouwer-Zimmermann C99 verification, Magma replay scripts,
+  and planted negative controls;
   (2) strict sharpenings of Gopalakrishnan and Vasseur (arXiv:2610.20724) for all
   finite q >= 1 U_q(sl_2)-symmetric chains (324/169 = 1.917x Mazur boost at q = 5;
   4.0x at q = 1) and the crystal limit q = infinity (3.270038x exact sharpening);

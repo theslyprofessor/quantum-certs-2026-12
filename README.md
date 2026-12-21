@@ -1,18 +1,19 @@
 # Zero-Float Certified Quantum Coding, Many-Body Coherence, and Nonlocality Certificates
 
 Author: Nakul Tiruviluamala (`@theslyprofessor`), Southwestern College  
-Date: 19-20 December 2026  
+Date: 19-21 December 2026  
 AI Disclosure: Prepared with AI assistance under Nakul Tiruviluamala's direction, audit, and independent zero-float verification. All claims are machine-checkable via the standalone verifiers below.
 
 ## Contents
 
-### 1. One Hundred Seventeen New Qubit Stabilizer Code Records (`qec_codetables/` + `optimal_closures_pg44/`)
-One hundred seventeen strictly new `[[n, k, d]]_2` quantum stabilizer codes beating Markus Grassl's live `codetables.de` lower bounds (114 in `qec_codetables/` + 3 optimal `PG(4,4)` closures in `optimal_closures_pg44/`: 66 primary pure `GF(4)`-linear constructions + 51 ancilla-extension/subcode propagation records, spanning `n = 23..145`, all checked live against `codetables.de` on 20 Dec 2026):
-- **Literature Cross-Check (`literature_crosscheck_2026_12.json` + Hostile Red-Team Audit):** Checked against Bartoli, Faina, Marcugini & Pambianco (`arXiv:0905.1059`, 2010), Girard (`arXiv:2611.08744`, `n >= 53`), Marchesi (`marcomarchesi/qecc`, `n >= 83`), Polloli (`Hugo-Polloli/codetables-records-2026`), Luo et al. (`arXiv:2611.07962`), `OpenRSI-Foundation/physics-commons`, and `elder-plinius/V3R1T4S`:
-  - **97 / 117** are strict world-firsts with zero prior public hits (including untouched flagship records `[[34, 4, 9]]_2`, `[[36, 6, 9]]_2`, `[[44, 12, 9]]_2`, `[[45, 13, 9]]_2`, `[[46, 10, 10]]_2`, `[[48, 10, 10]]_2`, `[[48, 20, 8]]_2`, `[[56, 30, 7]]_2`, `[[58, 18, 10]]_2`, `[[59, 19, 10]]_2`).
+### 1. One Hundred Twenty-Three New Qubit Stabilizer Code Records (`qec_codetables/` + `optimal_closures_pg44/` + `wave5_d11/`)
+One hundred twenty-three strictly new `[[n, k, d]]_2` quantum stabilizer codes beating Markus Grassl's live `codetables.de` lower bounds (114 in `qec_codetables/` + 3 optimal `PG(4,4)` closures in `optimal_closures_pg44/` + 6 distance-11 records in `wave5_d11/`: **70** primary pure `GF(4)`-linear constructions + **53** ancilla-extension/subcode propagation records, spanning `n = 23..145` and `d = 4..11`, all checked live against `codetables.de` on 20-21 Dec 2026):
+- **Literature Cross-Check (`literature_crosscheck_2026_12.json` + `wave5_d11/wave5_manifest.json` + Hostile Red-Team Audit):** Checked against Bartoli, Faina, Marcugini & Pambianco (`arXiv:0905.1059`, 2010), Girard (`arXiv:2611.08744`, `n >= 53`), Marchesi (`marcomarchesi/qecc`, `n >= 83`), Polloli (`Hugo-Polloli/codetables-records-2026`), Luo et al. (`arXiv:2611.07962`), `OpenRSI-Foundation/physics-commons`, and `elder-plinius/V3R1T4S`:
+  - **103 / 123** are strict world-firsts with zero prior public hits (including all 6 distance-11 5-error-correcting records `[[44, 4, 11]]_2`, `[[46, 6, 11]]_2`, `[[47, 6, 11]]_2`, `[[49, 7, 11]]_2`, `[[50, 7, 11]]_2`, `[[50, 8, 11]]_2`, plus untouched flagship records `[[34, 4, 9]]_2`, `[[36, 6, 9]]_2`, `[[44, 12, 9]]_2`, `[[45, 13, 9]]_2`, `[[46, 10, 10]]_2`, `[[48, 10, 10]]_2`, `[[48, 20, 8]]_2`, `[[56, 30, 7]]_2`, `[[58, 18, 10]]_2`, `[[59, 19, 10]]_2`).
   - **`PG(4,4)` Quantum Caps Prior Credit (Bartoli et al., 2010):** We transparently credit **Bartoli, Faina, Marcugini & Pambianco (`arXiv:0905.1059`, 2010)** for `PG(4,4)` quantum caps of sizes 36 and 38. Our `[[36, 26, 4]]_2` and `[[38, 28, 4]]_2` are independent constructions that beat live `codetables.de` (`[3, 4] -> [4, 4]`), credited transparently alongside their 1-ancilla extensions `[[37, 26, 4]]_2` and `[[39, 28, 4]]_2` rather than claimed as world-firsts.
   - **3** small-block independent `GF(4)`-linear rediscoveries at `n <= 25` (`[[23, 9, 5]]_2`, `[[24, 4, 7]]_2`, `[[25, 7, 6]]_2`) still beat live `codetables.de` (untouched since 2005) but have prior Oct-Dec 2026 public claims (`elder-plinius/V3R1T4S #509`, `OpenRSI-Foundation/physics-commons #823`, and Luo et al. `arXiv:2611.07962`) and are credited transparently as independent constructions rather than world-firsts.
   - **13** tie Nov 2026 preprints at `n >= 53` while still beating live `codetables.de`; **0** are beaten.
+- **Distance `d = 11` (6 records, all strict world-firsts, 5-error-correcting, in `wave5_d11/`):** `[[44, 4, 11]]_2`, `[[46, 6, 11]]_2`, `[[47, 6, 11]]_2`, `[[49, 7, 11]]_2`, `[[50, 7, 11]]_2`, `[[50, 8, 11]]_2` (4 primary pure `GF(4)`-linear + 2 propagation records; all beat live `d_LB = 10` in the untouched small-block regime `44 <= n <= 50`; verified via exact Brouwer-Zimmermann minimum-distance proofs in `wave5_d11/verify_exact_bz.c`, `8/8` planted negative controls rejected, and standalone Magma replay `wave5_d11/verify_wave5_magma.m`).
 - **Provably Optimal `d = 4` Cell Closures (`d_LB = d_UB`, 4 live `codetables.de` records, `[3, 4] -> [4, 4]`):**
   - `[[36, 26, 4]]_2` (in `qec_codetables/`, independent of Bartoli et al. `arXiv:0905.1059`)
   - `[[38, 28, 4]]_2` (in `optimal_closures_pg44/record_38_28_4.json`, pure `GF(4)`-linear, independent of Bartoli et al. `arXiv:0905.1059`)
@@ -21,17 +22,18 @@ One hundred seventeen strictly new `[[n, k, d]]_2` quantum stabilizer codes beat
 - **Distance `d = 10` (11 records, all strict world-firsts):** `[[46, 9..10, 10]]_2`, `[[47, 9..10, 10]]_2`, `[[48, 9..10, 10]]_2`, `[[49, 10, 10]]_2`, `[[58, 18, 10]]_2`, `[[59, 18..19, 10]]_2`, `[[60, 19, 10]]_2` (beat live `d_LB = 9`, untouched since 2006)
 - **Distance `d = 9` (22 records, all strict world-firsts):** `[[34, 4, 9]]_2` (untouched since 2005) through `[[59, 22, 9]]_2`, including `[[45, 13, 9]]_2`..`[[47, 13, 9]]_2`
 - **Distance `d = 8` (20 records):** `[[45, 17, 8]]_2` through `[[81, 45, 8]]_2`, including Dihedral `D_{11}` `[[48, 19..20, 8]]_2` and `[[49, 20, 8]]_2`
-- **Distance `d = 7` (31 records):** `[[24, 4, 7]]_2` through `[[137, 103, 7]]_2`, including `[[60, 33..34, 7]]_2`, `[[61, 34, 7]]_2`, `[[62, 34, 7]]_2`
+- **Distance `d = 7` (32 records):** `[[24, 4, 7]]_2` through `[[137, 103, 7]]_2`, including `[[60, 33..34, 7]]_2`, `[[61, 34, 7]]_2`, `[[62, 34, 7]]_2`
 - **Distance `d = 6` (15 records):** `[[25, 7, 6]]_2` through `[[61, 39, 6]]_2`, including `[[53, 32, 6]]_2`
-- **Distance `d = 5` (14 records):** `[[23, 9, 5]]_2`, `[[53, 37, 5]]_2`, and `[[133, 111, 5]]_2` through `[[145, 122, 5]]_2`
+- **Distance `d = 5` (13 records):** `[[23, 9, 5]]_2`, `[[53, 37, 5]]_2`, and `[[133, 111, 5]]_2` through `[[145, 122, 5]]_2`
 
-Full parameter table, constructions, literature cross-check, and Magma replay scripts in `qec_codetables/README.md`, `qec_codetables/literature_crosscheck_2026_12.json`, `qec_codetables/verify_records_magma.m`, and `optimal_closures_pg44/verify_optimal_closures.m`.
+Full parameter table, constructions, literature cross-check, and Magma replay scripts in `qec_codetables/README.md`, `qec_codetables/literature_crosscheck_2026_12.json`, `qec_codetables/verify_records_magma.m`, `optimal_closures_pg44/verify_optimal_closures.m`, `wave5_d11/wave5_manifest.json`, and `wave5_d11/verify_wave5_magma.m`.
 
-Verify all 114 records in `qec_codetables/` (zero floats, zero asserts, two independent verifiers + 10/10 negative controls) and the 3 `PG(4,4)` closures in `optimal_closures_pg44/`:
+Verify all 114 records in `qec_codetables/` (zero floats, zero asserts, two independent verifiers + 10/10 negative controls), the 3 `PG(4,4)` closures in `optimal_closures_pg44/`, and the 6 `d = 11` records in `wave5_d11/`:
 ```bash
 python3 -W error qec_codetables/verify_qec_code.py
 python3 -W error qec_codetables/verify_qec_independent.py
 python3 -W error optimal_closures_pg44/build_and_verify_certs.py
+cc -O3 -o /tmp/verify_exact_bz wave5_d11/verify_exact_bz.c
 ```
 
 ### 2. Strict Sharpenings of Gopalakrishnan & Vasseur `arXiv:2610.20724` (`gopalakrishnan_2610_20724/`)
