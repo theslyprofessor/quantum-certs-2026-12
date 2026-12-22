@@ -1,0 +1,28 @@
+
+=== VERIFYING [[70, 2, 17]]_2 (m=35, ell=2, b=0, lam=1) ===
+  V1 (52.4s): PASS_EXACT_BZ [[70, 2, >=17]]_2 s=34 kp=36 ov=2
+  V2 (125.0s): PASS_EXACT_SYMP_GF2 [[70, 2, >=17]]_2 r=68 dual_dim=72 ov=2
+  NC3 (d+1=18 overclaim): REJECTED by both V1 (wt=17) and V2 (wt=17)
+  NC1 (matrix corruption): REJECTED by V1, V2, Py-GF4, Py-GF2
+  NC2 (witness corruption): REJECTED
+Exported /Users/ntiruviluamala/math-wave/qec-wave11/record_70_2_17.json: [[70, 2, 17]]_2 (sha256=644cb0059e111110...)
+  [CERTIFIED PRIMARY] [[70, 2, 17]]_2 vs live [16, 24] (+1) WORLD_FIRST_UNTOUCHED sha=cfc897214de8
+Exported /Users/ntiruviluamala/math-wave/qec-wave11/record_71_2_17.json: [[71, 2, 17]]_2 (sha256=bac141ccaa57239a...)
+  [CERTIFIED PROP-EXT] [[71, 2, 17]]_2 vs live [16, 24] (+1) WORLD_FIRST_UNTOUCHED sha=9932e55aca0a
+
+=== VERIFYING [[66, 4, 16]]_2 (m=33, ell=2, b=0, lam=1) ===
+  V1 (22.3s): PASS_EXACT_BZ [[66, 4, >=16]]_2 s=31 kp=35 ov=4
+  V2 (58.1s): PASS_EXACT_SYMP_GF2 [[66, 4, >=16]]_2 r=62 dual_dim=70 ov=4
+  NC3 (d+1=17 overclaim): REJECTED by both V1 (wt=16) and V2 (wt=16)
+  NC1 (matrix corruption): REJECTED by V1, V2, Py-GF4, Py-GF2
+  NC2 (witness corruption): REJECTED
+Exported /Users/ntiruviluamala/math-wave/qec-wave11/record_66_4_16.json: [[66, 4, 16]]_2 (sha256=c4ccb56a5ddb9461...)
+  [CERTIFIED PRIMARY] [[66, 4, 16]]_2 vs live [14, 22] (+2) WORLD_FIRST_UNTOUCHED sha=84797d27b292
+Exported /Users/ntiruviluamala/math-wave/qec-wave11/record_67_4_16.json: [[67, 4, 16]]_2 (sha256=82111ec066b79aec...)
+  [CERTIFIED PROP-EXT] [[67, 4, 16]]_2 vs live [14, 22] (+2) WORLD_FIRST_UNTOUCHED sha=6b9ecbc84157
+Exported /Users/ntiruviluamala/math-wave/qec-wave11/record_66_3_16.json: [[66, 3, 16]]_2 (sha256=6199a4b225140a24...)
+  [CERTIFIED PROP-SUB] [[66, 3, 16]]_2 vs live [15, 22] (+1) WORLD_FIRST_UNTOUCHED sha=aae81102f6ea
+
+=== WAVE 11 VERIFICATION COMPLETE ===
+Total new records: 5 (2 primary + 3 propagation; d=17: 2, d=16: 3)
+Planted negative controls: 6/6 REJECTED
