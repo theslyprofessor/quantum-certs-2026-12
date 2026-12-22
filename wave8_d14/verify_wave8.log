@@ -1,0 +1,40 @@
+
+=== VERIFYING [[60, 6, 14]]_2 (m=15, ell=4, b=0, lam=1) ===
+  V1: PASS_EXACT_BZ [[60, 6, >=14]]_2 s=27 kp=33 ov=6
+  V2: PASS_EXACT_SYMP_GF2 [[60, 6, >=14]]_2 r=54 dual_dim=66 ov=6
+Exported /Users/ntiruviluamala/math-wave/qec-wave8/record_60_6_14.json: [[60, 6, 14]]_2 (sha256=a1f16303e7cddba1...)
+  [CERTIFIED PRIMARY] [[60, 6, 14]]_2 vs live [13, 19] (+1) WORLD_FIRST_UNTOUCHED sha=d334814bcc2f
+Exported /Users/ntiruviluamala/math-wave/qec-wave8/record_61_6_14.json: [[61, 6, 14]]_2 (sha256=63c28325c31a07cf...)
+  [CERTIFIED PROP-EXT] [[61, 6, 14]]_2 vs live [13, 19] (+1) WORLD_FIRST_UNTOUCHED sha=1e255344ee4a
+Exported /Users/ntiruviluamala/math-wave/qec-wave8/record_60_5_14.json: [[60, 5, 14]]_2 (sha256=6c0f2f040403ffe9...)
+  [CERTIFIED PROP-SUB] [[60, 5, 14]]_2 vs live [13, 19] (+1) WORLD_FIRST_UNTOUCHED sha=097a898f722d
+
+=== VERIFYING [[61, 5, 14]]_2 (m=15, ell=4, b=1, lam=1) ===
+  V1: PASS_EXACT_BZ [[61, 5, >=14]]_2 s=28 kp=33 ov=5
+  V2: PASS_EXACT_SYMP_GF2 [[61, 5, >=14]]_2 r=56 dual_dim=66 ov=5
+Exported /Users/ntiruviluamala/math-wave/qec-wave8/record_61_5_14.json: [[61, 5, 14]]_2 (sha256=1038e8169483d25b...)
+  [CERTIFIED PRIMARY] [[61, 5, 14]]_2 vs live [13, 20] (+1) WORLD_FIRST_UNTOUCHED sha=7902507ccc6a
+
+=== VERIFYING [[63, 7, 14]]_2 (m=7, ell=9, b=0, lam=2) ===
+  V1: PASS_EXACT_BZ [[63, 7, >=14]]_2 s=28 kp=35 ov=7
+  V2: PASS_EXACT_SYMP_GF2 [[63, 7, >=14]]_2 r=56 dual_dim=70 ov=7
+Exported /Users/ntiruviluamala/math-wave/qec-wave8/record_63_7_14.json: [[63, 7, 14]]_2 (sha256=2e5bde1b36c48961...)
+  [CERTIFIED PRIMARY] [[63, 7, 14]]_2 vs live [13, 20] (+1) WORLD_FIRST_UNTOUCHED sha=e35df0a5f253
+
+=== VERIFYING [[56, 6, 13]]_2 (m=7, ell=8, b=0, lam=2) ===
+  V1: PASS_EXACT_BZ [[56, 6, >=13]]_2 s=25 kp=31 ov=6
+  V2: PASS_EXACT_SYMP_GF2 [[56, 6, >=13]]_2 r=50 dual_dim=62 ov=6
+Exported /Users/ntiruviluamala/math-wave/qec-wave8/record_56_6_13.json: [[56, 6, 13]]_2 (sha256=152cb96997fc0824...)
+  [CERTIFIED PRIMARY] [[56, 6, 13]]_2 vs live [12, 18] (+1) WORLD_FIRST_UNTOUCHED sha=682ab30cbb3a
+Exported /Users/ntiruviluamala/math-wave/qec-wave8/record_57_6_13.json: [[57, 6, 13]]_2 (sha256=7c26fd18d9e5bb77...)
+  [CERTIFIED PROP-EXT] [[57, 6, 13]]_2 vs live [12, 18] (+1) WORLD_FIRST_UNTOUCHED sha=43b7f5115eb5
+
+=== VERIFYING [[62, 10, 13]]_2 (m=15, ell=4, b=2, lam=1) ===
+  V1: PASS_EXACT_BZ [[62, 10, >=13]]_2 s=26 kp=36 ov=10
+  V2: PASS_EXACT_SYMP_GF2 [[62, 10, >=13]]_2 r=52 dual_dim=72 ov=10
+Exported /Users/ntiruviluamala/math-wave/qec-wave8/record_62_10_13.json: [[62, 10, 13]]_2 (sha256=254955a2669f6df7...)
+  [CERTIFIED PRIMARY] [[62, 10, 13]]_2 vs live [12, 19] (+1) WORLD_FIRST_UNTOUCHED sha=6c13de73093c
+
+=== WAVE 8 VERIFICATION COMPLETE ===
+Total new records: 8 (5 primary + 3 propagation; d=14: 5, d=13: 3)
+Planted negative controls: 15/15 REJECTED
