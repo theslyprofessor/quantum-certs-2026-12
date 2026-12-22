@@ -1,0 +1,31 @@
+Loaded 7 already-certified records from verify_wave10.log (9/9 NCs)
+
+=== VERIFYING [[72, 6, 16]]_2 (m=9, ell=8, b=0, lam=1) ===
+  V1 (from verify_wave10.log): PASS_EXACT_BZ [[72, 6, >=16]]_2 s=33 kp=39 ov=6
+  V2 (from verify_wave10.log): PASS_EXACT_SYMP_GF2 [[72, 6, >=16]]_2 r=66 dual_dim=78 ov=6
+  NC3 (d+1=17 overclaim): REJECTED by both V1 (wt=16) and V2 (wt=16)
+  NC1 (matrix corruption): REJECTED by V1, V2, Py-GF4, Py-GF2
+  NC2 (witness corruption): REJECTED
+Exported /Users/ntiruviluamala/math-wave/qec-wave10/record_72_6_16.json: [[72, 6, 16]]_2 (sha256=ec57eeaeda24a023...)
+  [CERTIFIED PRIMARY] [[72, 6, 16]]_2 vs live [15, 23] (+1) WORLD_FIRST_UNTOUCHED sha=7ad9bf91a035
+Exported /Users/ntiruviluamala/math-wave/qec-wave10/record_73_6_16.json: [[73, 6, 16]]_2 (sha256=560616e52773be69...)
+  [CERTIFIED PROP-EXT] [[73, 6, 16]]_2 vs live [15, 23] (+1) WORLD_FIRST_UNTOUCHED sha=672f033f831a
+Exported /Users/ntiruviluamala/math-wave/qec-wave10/record_72_5_16.json: [[72, 5, 16]]_2 (sha256=4b444f4e4eea125b...)
+  [CERTIFIED PROP-SUB] [[72, 5, 16]]_2 vs live [15, 23] (+1) WORLD_FIRST_UNTOUCHED sha=ee2b2dff715e
+
+=== VERIFYING [[74, 6, 16]]_2 (m=9, ell=8, b=2, lam=1) ===
+  V1: PASS_EXACT_BZ [[74, 6, >=16]]_2 s=34 kp=40 ov=6
+  V2: PASS_EXACT_SYMP_GF2 [[74, 6, >=16]]_2 r=68 dual_dim=80 ov=6
+  NC3 (d+1=17 overclaim): REJECTED by both V1 (wt=16) and V2 (wt=16)
+  NC1 (matrix corruption): REJECTED by V1, V2, Py-GF4, Py-GF2
+  NC2 (witness corruption): REJECTED
+Exported /Users/ntiruviluamala/math-wave/qec-wave10/record_74_6_16.json: [[74, 6, 16]]_2 (sha256=d70c4046192dc5ad...)
+  [CERTIFIED PRIMARY] [[74, 6, 16]]_2 vs live [15, 24] (+1) WORLD_FIRST_UNTOUCHED sha=9b037a75ea8e
+Exported /Users/ntiruviluamala/math-wave/qec-wave10/record_75_6_16.json: [[75, 6, 16]]_2 (sha256=4d84134fe1ffa6ff...)
+  [CERTIFIED PROP-EXT] [[75, 6, 16]]_2 vs live [15, 24] (+1) WORLD_FIRST_UNTOUCHED sha=7f50e23e8aa4
+Exported /Users/ntiruviluamala/math-wave/qec-wave10/record_74_5_16.json: [[74, 5, 16]]_2 (sha256=478fa5e47ab6825f...)
+  [CERTIFIED PROP-SUB] [[74, 5, 16]]_2 vs live [15, 24] (+1) WORLD_FIRST_UNTOUCHED sha=2a481523c12a
+
+=== WAVE 10 VERIFICATION COMPLETE ===
+Total new records: 13 (5 primary + 8 propagation; d=16: 7, d=15: 6)
+Planted negative controls: 15/15 REJECTED

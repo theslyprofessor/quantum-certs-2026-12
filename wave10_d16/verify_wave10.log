@@ -1,0 +1,37 @@
+
+=== VERIFYING [[66, 6, 15]]_2 (m=7, ell=9, b=3, lam=2) ===
+  V1: PASS_EXACT_BZ [[66, 6, >=15]]_2 s=30 kp=36 ov=6
+  V2: PASS_EXACT_SYMP_GF2 [[66, 6, >=15]]_2 r=60 dual_dim=72 ov=6
+Exported /Users/ntiruviluamala/math-wave/qec-wave10/record_66_6_15.json: [[66, 6, 15]]_2 (sha256=4846233fca326c42...)
+  [CERTIFIED PRIMARY] [[66, 6, 15]]_2 vs live [14, 21] (+1) WORLD_FIRST_UNTOUCHED sha=f22dde2518f4
+Exported /Users/ntiruviluamala/math-wave/qec-wave10/record_67_6_15.json: [[67, 6, 15]]_2 (sha256=2b52854d7879cef0...)
+  [CERTIFIED PROP-EXT] [[67, 6, 15]]_2 vs live [14, 21] (+1) WORLD_FIRST_UNTOUCHED sha=ee7245a7098c
+Exported /Users/ntiruviluamala/math-wave/qec-wave10/record_66_5_15.json: [[66, 5, 15]]_2 (sha256=42979bcb8d218273...)
+  [CERTIFIED PROP-SUB] [[66, 5, 15]]_2 vs live [14, 21] (+1) WORLD_FIRST_UNTOUCHED sha=35eb0b1b04cc
+
+=== VERIFYING [[67, 3, 16]]_2 (m=33, ell=2, b=1, lam=1) ===
+  V1: PASS_EXACT_BZ [[67, 3, >=16]]_2 s=32 kp=35 ov=3
+  V2: PASS_EXACT_SYMP_GF2 [[67, 3, >=16]]_2 r=64 dual_dim=70 ov=3
+Exported /Users/ntiruviluamala/math-wave/qec-wave10/record_67_3_16.json: [[67, 3, 16]]_2 (sha256=5e25bb9ae5f78874...)
+  [CERTIFIED PRIMARY] [[67, 3, 16]]_2 vs live [15, 22] (+1) WORLD_FIRST_UNTOUCHED sha=13f305f864a0
+
+=== VERIFYING [[68, 8, 15]]_2 (m=17, ell=4, b=0, lam=2) ===
+  V1: PASS_EXACT_BZ [[68, 8, >=15]]_2 s=30 kp=38 ov=8
+  V2: PASS_EXACT_SYMP_GF2 [[68, 8, >=15]]_2 r=60 dual_dim=76 ov=8
+python3(71420) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+python3(72070) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+python3(72073) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Exported /Users/ntiruviluamala/math-wave/qec-wave10/record_68_8_15.json: [[68, 8, 15]]_2 (sha256=5d5f44442f16606b...)
+  [CERTIFIED PRIMARY] [[68, 8, 15]]_2 vs live [14, 21] (+1) WORLD_FIRST_UNTOUCHED sha=7c2cc890bee2
+Exported /Users/ntiruviluamala/math-wave/qec-wave10/record_69_8_15.json: [[69, 8, 15]]_2 (sha256=71c5925423f8c665...)
+  [CERTIFIED PROP-EXT] [[69, 8, 15]]_2 vs live [14, 22] (+1) WORLD_FIRST_UNTOUCHED sha=bd4eb201b164
+Exported /Users/ntiruviluamala/math-wave/qec-wave10/record_68_7_15.json: [[68, 7, 15]]_2 (sha256=ef362ce9312d82ca...)
+  [CERTIFIED PROP-SUB] [[68, 7, 15]]_2 vs live [14, 22] (+1) WORLD_FIRST_UNTOUCHED sha=ca7cce74fb9e
+
+=== VERIFYING [[72, 6, 16]]_2 (m=9, ell=8, b=0, lam=1) ===
+python3(72097) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+python3(72277) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+  V1: PASS_EXACT_BZ [[72, 6, >=16]]_2 s=33 kp=39 ov=6
+  V2: PASS_EXACT_SYMP_GF2 [[72, 6, >=16]]_2 r=66 dual_dim=78 ov=6
+python3(72662) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+python3(73000) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.

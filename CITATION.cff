@@ -2,7 +2,7 @@ cff-version: 1.2.0
 title: "Zero-Float Certified Quantum Coding, Many-Body Coherence, and Nonlocality Certificates"
 message: "If you use these quantum error-correcting code constructions, many-body coherence bounds, Bell nonlocality witnesses, or zero-float verifiers, please cite this repository using the metadata from this file."
 type: software
-version: "1.5.0"
+version: "1.6.0"
 date-released: "2026-12-22"
 license: MIT
 authors:
@@ -15,20 +15,21 @@ repository-code: "https://github.com/theslyprofessor/quantum-certs-2026-12"
 url: "https://github.com/theslyprofessor/quantum-certs-2026-12"
 abstract: >-
   Machine-checkable, zero-float certified quantum information results across three
-  independent domains: (1) 167 new [[n, k, d]]_2 qubit stabilizer code records
-  (94 primary pure GF(4)-linear constructions plus 73 ancilla-extension/subcode
-  propagation records across n = 23..145 and d = 4..15) beating live codetables.de
-  lower bounds, including 147 strict world-firsts with zero prior public hits
-  (6 first-ever distance-15 7-error-correcting records [[62, 4, 15]]_2 through
-  [[69, 6, 15]]_2, 5 first-ever distance-14 records [[60, 5, 14]]_2 through
-  [[63, 7, 14]]_2, 15 distance-13 6-error-correcting records [[55, 4, 13]]_2
-  through [[62, 10, 13]]_2, 18 distance-12 records [[47, 3, 12]]_2 through
-  [[61, 12, 12]]_2, 6 distance-11 5-error-correcting records [[44, 4, 11]]_2
-  through [[50, 8, 11]]_2, 11 at d = 10, 22 at d = 9, 20 at d = 8) and 4 provably
-  optimal PG(4,4) d = 4 closures transparently credited to Bartoli et al. (2010),
-  verified by zero-float Python verifiers, dual independent exact 128-bit
-  Brouwer-Zimmermann C99 verifiers over GF(4) and binary symplectic GF(2)^{2n},
-  Magma replay scripts, and planted negative controls;
+  independent domains: (1) 180 new [[n, k, d]]_2 qubit stabilizer code records
+  (99 primary pure GF(4)-linear constructions plus 81 ancilla-extension/subcode
+  propagation records across n = 23..145 and d = 4..16) beating live codetables.de
+  lower bounds, including 160 strict world-firsts with zero prior public hits
+  (7 first-ever distance-16 records [[67, 3, 16]]_2 through [[75, 6, 16]]_2,
+  12 distance-15 7-error-correcting records [[62, 4, 15]]_2 through [[69, 8, 15]]_2,
+  5 first-ever distance-14 records [[60, 5, 14]]_2 through [[63, 7, 14]]_2,
+  15 distance-13 6-error-correcting records [[55, 4, 13]]_2 through [[62, 10, 13]]_2,
+  18 distance-12 records [[47, 3, 12]]_2 through [[61, 12, 12]]_2,
+  6 distance-11 5-error-correcting records [[44, 4, 11]]_2 through [[50, 8, 11]]_2,
+  11 at d = 10, 22 at d = 9, 20 at d = 8) and 4 provably optimal PG(4,4) d = 4
+  closures transparently credited to Bartoli et al. (2010), verified by zero-float
+  Python verifiers, dual independent exact 128-bit Brouwer-Zimmermann C99 verifiers
+  over GF(4) and binary symplectic GF(2)^{2n}, Magma replay scripts, and planted
+  negative controls;
   (2) strict sharpenings of Gopalakrishnan and Vasseur (arXiv:2610.20724) for all
   finite q >= 1 U_q(sl_2)-symmetric chains (324/169 = 1.917x Mazur boost at q = 5;
   4.0x at q = 1) and the crystal limit q = infinity (3.270038x exact sharpening);
