@@ -1,0 +1,29 @@
+
+=== VERIFYING [[62, 4, 15]]_2 (m=15, ell=4, b=2, lam=1) ===
+  V1: PASS_EXACT_BZ [[62, 4, >=15]]_2 s=29 kp=33 ov=4
+  V2: PASS_EXACT_SYMP_GF2 [[62, 4, >=15]]_2 r=58 dual_dim=66 ov=4
+Exported /Users/ntiruviluamala/math-wave/qec-wave9/record_62_4_15.json: [[62, 4, 15]]_2 (sha256=8920ea788838baf4...)
+  [CERTIFIED PRIMARY] [[62, 4, 15]]_2 vs live [14, 20] (+1) WORLD_FIRST_UNTOUCHED sha=8dd25ca69cb4
+Exported /Users/ntiruviluamala/math-wave/qec-wave9/record_63_4_15.json: [[63, 4, 15]]_2 (sha256=28d93c0f05c2c48f...)
+  [CERTIFIED PROP-EXT] [[63, 4, 15]]_2 vs live [14, 21] (+1) WORLD_FIRST_UNTOUCHED sha=db267fbcc563
+
+=== VERIFYING [[64, 4, 15]]_2 (m=15, ell=4, b=4, lam=1) ===
+  V1: PASS_EXACT_BZ [[64, 4, >=15]]_2 s=30 kp=34 ov=4
+  V2: PASS_EXACT_SYMP_GF2 [[64, 4, >=15]]_2 r=60 dual_dim=68 ov=4
+Exported /Users/ntiruviluamala/math-wave/qec-wave9/record_64_4_15.json: [[64, 4, 15]]_2 (sha256=71e06e768b79d489...)
+  [CERTIFIED PRIMARY] [[64, 4, 15]]_2 vs live [14, 21] (+1) WORLD_FIRST_UNTOUCHED sha=228fb0314255
+Exported /Users/ntiruviluamala/math-wave/qec-wave9/record_65_4_15.json: [[65, 4, 15]]_2 (sha256=c6f0845d5f21212f...)
+  [CERTIFIED PROP-EXT] [[65, 4, 15]]_2 vs live [14, 21] (+1) WORLD_FIRST_UNTOUCHED sha=5508ddc2195c
+[SKIP-PRIOR-ART] [[66,4,15]] -> INDEPENDENT_REDISCOVERY (Stapleton Zenodo 2026 (W7242593786, 6-circulant m=11)) (keeping only strict world-firsts!)
+
+=== VERIFYING [[68, 6, 15]]_2 (m=7, ell=9, b=5, lam=2) ===
+  V1: PASS_EXACT_BZ [[68, 6, >=15]]_2 s=31 kp=37 ov=6
+  V2: PASS_EXACT_SYMP_GF2 [[68, 6, >=15]]_2 r=62 dual_dim=74 ov=6
+Exported /Users/ntiruviluamala/math-wave/qec-wave9/record_68_6_15.json: [[68, 6, 15]]_2 (sha256=f7accad26a55c11a...)
+  [CERTIFIED PRIMARY] [[68, 6, 15]]_2 vs live [14, 22] (+1) WORLD_FIRST_UNTOUCHED sha=42d00922df89
+Exported /Users/ntiruviluamala/math-wave/qec-wave9/record_69_6_15.json: [[69, 6, 15]]_2 (sha256=3603819f0a582d0c...)
+  [CERTIFIED PROP-EXT] [[69, 6, 15]]_2 vs live [14, 22] (+1) WORLD_FIRST_UNTOUCHED sha=a2bb0d22080f
+
+=== WAVE 9 VERIFICATION COMPLETE ===
+Total new records: 6 (3 primary + 3 propagation; d=15: 6, d=14: 0, d>=16: 0)
+Planted negative controls: 9/9 REJECTED
